@@ -14,8 +14,8 @@ import type { SpectrumPeak } from './types';
 const allSections = [
   { id: 'opening', label: 'Prologue', title: 'How it started', tone: 'paper', nav: true },
   { id: 'chapter-01', label: '01', title: 'Four days in Kerala', tone: 'terracotta', nav: true },
-  { id: 'chapter-02', label: '02', title: 'It started with photographs', tone: 'sage', nav: true },
-  { id: 'exchange', label: '·', title: 'Sharing more than photographs', tone: 'paper', nav: false },
+  { id: 'chapter-02', label: '02', title: 'It started with photos', tone: 'sage', nav: true },
+  { id: 'exchange', label: '·', title: 'Sharing more than photos', tone: 'paper', nav: false },
   { id: 'chapter-03', label: '03', title: 'Conversations beyond the trip', tone: 'plum', nav: true },
   { id: 'chapter-04', label: '04', title: 'Books we have shared', tone: 'paper', nav: true },
   { id: 'chapter-06', label: '05', title: 'More to talk about', tone: 'butter', nav: true },
@@ -37,13 +37,13 @@ export const chapterOne = {
   ],
   coda: "It's interesting how a trip can lead to an unexpected friendship.",
   /** Handwritten note beside the prints. '' hides it. */
-  annotation: 'four days, one group, a lot of photographs',
+  annotation: 'four days, one group, a lot of photos',
   /** The film-strip timeline. `marked` adds the yellow dot. */
   timeline: [
     { label: '30.12.2025', note: 'We meet through mutual friends, on the same trip.', marked: true },
-    { label: 'Four days', note: 'A few conversations, and phones exchanged for photographs.' },
+    { label: 'Four days', note: 'A few conversations, and phones exchanged for photos.' },
     { label: 'Here and there', note: 'Crossing paths during the trip.' },
-    { label: 'Afterwards', note: 'We exchanged numbers to share the photographs.' },
+    { label: 'Afterwards', note: 'We exchanged numbers to share the photos.' },
     { label: 'Since', note: 'The conversations continued.' },
   ],
 };
@@ -57,7 +57,7 @@ export const chapterTwo = {
 
 export const chapterThree = {
   title: 'Beyond the / *Surface*',
-  lead: 'Conversations moved well beyond the trip and the photographs.',
+  lead: 'The photos were just one of many things we ended up talking about.',
   /** The cascading lines. */
   cascade: [
     'Why people behave the way they do.',
