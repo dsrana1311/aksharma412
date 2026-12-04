@@ -5,7 +5,7 @@
  */
 
 export const site = {
-  title: 'A Collection of Perspectives',
+  title: 'A Little Collection for You',
   subtitle: "A collection of photographs, conversations and things we've shared since Kerala.",
 
   /** Her name, as written on the envelope and in the footer. */

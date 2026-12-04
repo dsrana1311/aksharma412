@@ -19,7 +19,7 @@ const allSections = [
   { id: 'chapter-03', label: '03', title: 'Conversations beyond the trip', tone: 'plum', nav: true },
   { id: 'chapter-04', label: '04', title: 'Books we have shared', tone: 'paper', nav: true },
   { id: 'chapter-06', label: '05', title: 'More to talk about', tone: 'butter', nav: true },
-  { id: 'letter', label: 'Coda', title: 'A birthday note', tone: 'plum', nav: true },
+  { id: 'letter', label: '06', title: 'A birthday note', tone: 'plum', nav: true },
   { id: 'portrait', label: 'P.S.', title: 'Drawn in circles', tone: 'plum', nav: true },
 ] as const;
 

@@ -22,11 +22,11 @@ export function Opening() {
 
       <h1 id="opening-title" className="opening__title">
         <span className="opening__line">
-          <span data-intro="2">A Collection</span>
+          <span data-intro="2">A Little Collection</span>
         </span>
         <span className="opening__line opening__line--two">
           <span data-intro="3">
-            of <em>Perspectives</em>
+            for <em>You</em>
           </span>
         </span>
       </h1>
