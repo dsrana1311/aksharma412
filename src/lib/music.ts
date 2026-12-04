@@ -1,7 +1,7 @@
 /*
  * Background music: one seamless loop, played quietly through Web Audio.
  *
- * It starts as soon as the page loads, with a slow fade-in. Most browsers block
+ * It starts as soon as the page loads. Most browsers block
  * sound until the visitor interacts; then the header's music button invites one
  * tap, and the first tap, click or key press anywhere starts it. It fades out and
  * pauses while the tab is hidden, and the header toggle turns it off (remembered
@@ -17,13 +17,15 @@ const SRC = `${import.meta.env.BASE_URL}audio/bgm.mp3`;
 const STORAGE_KEY = 'acp-sound';
 /** Playback level. The file is normalised to about -20 LUFS; this sits well under speech. */
 const VOLUME = 0.32;
-/** Seconds for the very first fade-in: slow, so the music blooms rather than switches on. */
-const FADE_IN = 5;
-/** Seconds to fade back in after the toggle or after returning to the tab. */
-const FADE_BACK = 2.5;
+/**
+ * No audible fade-in: the music starts at full level. The 40 ms ramp only prevents
+ * the click a speaker makes when sound jumps from silence.
+ */
+const FADE_IN = 0.04;
+const FADE_BACK = 0.04;
 const FADE_OUT = 0.6;
 /** How long to wait for the browser to allow sound before asking for a tap. */
-const AUTOPLAY_GRACE = 700;
+const AUTOPLAY_GRACE = 250;
 
 /**
  * enabled: the visitor wants music (the header toggle; remembered per device).
@@ -83,8 +85,7 @@ function loopBounds(buf: AudioBuffer) {
 }
 
 /**
- * Glide the volume to `to` along an S-curve: it starts almost imperceptibly, swells
- * through the middle and settles softly. Built from short linear segments, which every
+ * Glide the volume to `to` along an S-curve, built from short linear segments that every
  * browser can cancel cleanly if the visitor toggles mid-fade.
  */
 function ramp(to: number, seconds: number) {
@@ -179,7 +180,7 @@ function pause() {
 let armed = false;
 
 /**
- * Call once at startup. Tries to play straight away (with a slow fade-in); where the
+ * Call once at startup. Tries to play straight away; where the
  * browser blocks sound until the visitor interacts, the header asks for a tap, and the
  * first tap, click or key press anywhere starts it.
  */
