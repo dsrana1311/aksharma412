@@ -249,7 +249,7 @@ h2 em {
 /* ── Press feedback (touch-first) ───────────────────────────
    Uses the independent `scale` property so it never fights a component's own transform. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(.plate__button, .obj, .shelf__book, .bookstage__btn, .letter__open, .letter__fold, .lightbox__nav, .close-btn, .chrome__contents, .chrome__sound, .ledger__button, .ch06__bday-button):active {
+  :is(.plate__button, .obj, .shelf__book, .bookstage__btn, .letter__open, .letter__fold, .lightbox__nav, .close-btn, .chrome__sound, .ledger__button, .ch06__bday-button):active {
     scale: 0.97;
     transition: scale var(--dur-micro-exit) var(--ease-out);
   }
@@ -282,7 +282,7 @@ h2 em {
   }
   /* Keyframes off everywhere except the token-based fades of dialogs, menus and the letter
      (their shift/scale tokens are 0 here, so they only fade). The progress bar mirrors scrolling 1:1, so it stays. */
-  *:not(:is(.modal, .lightbox__layout, .lightbox__photo, .contents__item, .chrome__now-title, .chrome__bar, .qroom__inner, .item-card, .bookstage__card, .letter__sheet)),
+  *:not(:is(.modal, .lightbox__layout, .lightbox__photo, .chrome__now-title, .chrome__bar, .qroom__inner, .item-card, .bookstage__card, .letter__sheet)),
   *::before,
   *::after {
     animation: none !important;

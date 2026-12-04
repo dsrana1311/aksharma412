@@ -1,12 +1,11 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { sections } from '../content/story';
 import { site } from '../content/site';
 import { prefersReducedMotion, useScrollFrame } from '../lib/hooks';
-import { toggleMusic, useMusic } from '../lib/music';
+import { startMusic, toggleMusic, useMusic } from '../lib/music';
 import { cx } from '../lib/rich';
 import { scrollToElement } from '../lib/smooth';
 import { Mark } from './Mark';
-import { CloseButton, Modal, useModalClose } from './Modal';
 
 const navSections = sections.filter((s) => s.nav);
 
@@ -22,7 +21,6 @@ export function goTo(id: string) {
 const SCROLL_TIMELINE = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()');
 
 export function SiteChrome({ active }: { active: string }) {
-  const [contentsOpen, setContentsOpen] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
   const music = useMusic();
   const current = sections.find((s) => s.id === active) ?? sections[0];
@@ -62,25 +60,36 @@ export function SiteChrome({ active }: { active: string }) {
             {current.title}
           </span>
         </p>
-        <button
-          type="button"
-          className={cx('chrome__sound', music.enabled && 'is-on')}
-          data-sound-toggle
-          data-playing={music.playing || undefined}
-          aria-pressed={music.enabled}
-          onClick={toggleMusic}
-        >
-          <span className="chrome__sound-icon" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="chrome__sound-label">Music</span>
-        </button>
-        <button type="button" className="chrome__contents" aria-haspopup="dialog" onClick={() => setContentsOpen(true)}>
-          <span>Contents</span>
-          <span className="chrome__burger" aria-hidden="true" />
-        </button>
+        <div className={cx('chrome__sound-wrap', music.needsTap && !music.playing && 'is-calling')}>
+          <button
+            type="button"
+            className={cx('chrome__sound', music.enabled && 'is-on')}
+            data-sound-toggle
+            data-playing={music.playing || undefined}
+            aria-pressed={music.playing}
+            aria-describedby={music.needsTap ? 'sound-invite' : undefined}
+            onClick={toggleMusic}
+          >
+            <span className="chrome__sound-ring" aria-hidden="true" />
+            <span className="chrome__sound-ring chrome__sound-ring--late" aria-hidden="true" />
+            <span className="chrome__sound-icon" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="chrome__sound-label">Music</span>
+          </button>
+          {/* The invitation: only when the browser blocked autoplay. Tapping it starts the music too. */}
+          <div className="sound-invite" id="sound-invite" data-sound-toggle onClick={startMusic}>
+            <svg className="sound-invite__arrow" viewBox="0 0 64 56" aria-hidden="true">
+              <path pathLength="1" d="M8 52 C 14 30, 30 18, 50 10" />
+              <path pathLength="1" d="M38 6 L 51 9.5 L 45 21" />
+            </svg>
+            <p className="sound-invite__note">
+              tap here for music <span aria-hidden="true">♪</span>
+            </p>
+          </div>
+        </div>
       </header>
 
       <nav className="rail" aria-label="Chapters">
@@ -105,44 +114,6 @@ export function SiteChrome({ active }: { active: string }) {
         </ol>
       </nav>
 
-      <Modal open={contentsOpen} onClose={() => setContentsOpen(false)} labelledBy="contents-title" className="contents">
-        <Contents active={railActive} />
-      </Modal>
     </>
-  );
-}
-
-function Contents({ active }: { active: string }) {
-  const close = useModalClose();
-  return (
-    <div className="contents__sheet" data-scrim>
-      <div className="contents__inner">
-        <div className="contents__head">
-          <h2 id="contents-title" className="contents__title">
-            Contents
-          </h2>
-          <CloseButton />
-        </div>
-        <ol className="contents__list">
-          {navSections.map((s, i) => (
-            <li key={s.id} className={cx('contents__item', active === s.id && 'is-active')} style={{ ['--i' as string]: i }}>
-              <a
-                href={`#${s.id}`}
-                aria-current={active === s.id ? 'location' : undefined}
-                onClick={async (e) => {
-                  e.preventDefault();
-                  await close();
-                  goTo(s.id);
-                }}
-              >
-                <span className="contents__num">{s.label}</span>
-                <span className="contents__name">{s.title}</span>
-                {active === s.id && <span className="contents__here">you are here</span>}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
   );
 }
