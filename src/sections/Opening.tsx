@@ -2,7 +2,6 @@ import { Mark } from '../components/Mark';
 import { Picture } from '../components/Picture';
 import { useLightbox } from '../components/Lightbox';
 import { goTo } from '../components/SiteChrome';
-import { site } from '../content/site';
 import { photoById } from '../lib/photos';
 
 /**
@@ -36,13 +35,6 @@ export function Opening() {
 
       <p className="opening__meta" data-intro="7">
         <Mark size={22} breathing />
-        <span>
-          <time dateTime="2025-12-30">{site.metDate}</time>
-          <span className="opening__dot" aria-hidden="true">
-            ·
-          </span>
-          {site.place}
-        </span>
       </p>
 
       <a

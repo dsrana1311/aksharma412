@@ -25,9 +25,8 @@ export const photos: Photo[] = [
     chapter: 'opening',
     file: 'kerala/opening.jpg',
     alt: 'Aparna standing against a stone wall in a black top, glasses on, smiling at the camera',
-    caption: 'Kerala, December 2025',
+    caption: '',
     date: '', // 'YYYY-MM-DD' adds the orange film-date stamp; '' hides it
-    place: 'Kerala',
     aspect: '4/5',
     focus: '50% 30%',
   },
