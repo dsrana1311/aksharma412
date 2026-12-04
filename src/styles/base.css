@@ -1,0 +1,290 @@
+/* ─────────────────────────────────────────────────────────────
+   Base, accessibility helpers, reveals
+   ───────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent; /* replaced by the :active feedback below */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    --bg var(--dur-reveal) var(--ease-in-out),
+    --ink var(--dur-reveal) var(--ease-in-out);
+}
+html.is-locked {
+  overflow: hidden;
+}
+/* Lenis drives the glide itself; native smooth-scroll would fight it. */
+html.has-smooth {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+blockquote,
+figure,
+ol,
+ul {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-weight: inherit;
+  font-size: inherit;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+em {
+  font-style: italic;
+}
+mark {
+  color: inherit;
+  background: none;
+}
+::selection {
+  background: var(--butter);
+  color: var(--plum);
+}
+
+/* Fraunces: expressive italics */
+.display-em,
+h1 em,
+h2 em {
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+}
+
+/* Focus: always visible for keyboard users, in whatever ink the page is in */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  background: var(--plum);
+  color: var(--paper);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Paper grain over everything (very faint) */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.23 0 0 0 0 0.31 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Shared small pieces */
+.annot {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.6rem);
+  line-height: 1.15;
+  color: var(--ink-soft);
+}
+
+.fig-caption {
+  max-width: 42rem;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.chapter {
+  position: relative;
+  /* viewport-fit=cover: keep text clear of the notch / rounded corners in landscape */
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+.chapter > * {
+  max-width: var(--max);
+  margin-inline: auto;
+}
+
+/* Every chapter opens the same way: its number above the title, flush with the title's edge,
+   followed by a short hairline. Only the colour changes from chapter to chapter. */
+.chapter-num {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: clamp(1.1rem, 2.6vh, 1.6rem);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.chapter-num::after {
+  content: '';
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+/* ── Scroll reveals ─────────────────────────────────────────── */
+
+.js [data-reveal] {
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: min(calc(var(--d, 0) * 90ms), var(--stagger-max));
+  transition-timing-function: var(--ease-out);
+}
+.js [data-reveal='rise']:not([data-in]) {
+  opacity: 0;
+  transform: translate3d(0, var(--shift-lg), 0);
+}
+.js [data-reveal='fade']:not([data-in]) {
+  opacity: 0;
+}
+.js [data-reveal='print']:not([data-in]) {
+  opacity: 0;
+  transform: translate3d(0, calc(var(--shift-lg) * 1.5), 0) rotate(-1.4deg) scale(0.985);
+}
+
+/* Headings whose words rise out of a mask */
+.split__rows,
+.split__row {
+  display: block;
+}
+.split__w {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding: 0.04em 0.14em 0.16em 0.04em;
+  margin: -0.04em -0.14em -0.16em -0.04em;
+}
+.split__i {
+  display: inline-block;
+}
+.js .split .split__i {
+  transform: translate3d(0, 112%, 0);
+  transition: transform var(--dur-reveal) var(--ease-out);
+  transition-delay: calc(min(var(--i) * var(--stagger), var(--stagger-max)) + 60ms);
+}
+.js .split.is-in .split__i {
+  transform: none;
+}
+
+/* ── Press feedback (touch-first) ───────────────────────────
+   Uses the independent `scale` property so it never fights a component's own transform. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.plate__button, .obj, .shelf__book, .bookstage__btn, .letter__open, .letter__fold, .lightbox__nav, .close-btn, .chrome__contents, .chrome__sound, .ledger__button, .ch06__bday-button):active {
+    scale: 0.97;
+    transition: scale var(--dur-micro-exit) var(--ease-out);
+  }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────
+   Per the motion tokens, travel and zoom are already 0 under this query.
+   Here: scroll reveals show content from the start; any remaining movement
+   snaps, while meaningful opacity and colour changes stay as short crossfades
+   (chapter colours, dialogs, the letter). Loops never run. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .js .split .split__i {
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-property: opacity, color, background-color, border-color, fill, stroke, visibility, --bg, --ink !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
+  }
+  /* Keyframes off everywhere except the token-based fades of dialogs, menus and the letter
+     (their shift/scale tokens are 0 here, so they only fade). The progress bar mirrors scrolling 1:1, so it stays. */
+  *:not(:is(.modal, .lightbox__layout, .lightbox__photo, .contents__item, .chrome__now-title, .chrome__bar, .qroom__inner, .item-card, .bookstage__card, .letter__sheet)),
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}

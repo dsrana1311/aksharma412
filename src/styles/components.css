@@ -1,0 +1,1000 @@
+/* ─────────────────────────────────────────────────────────────
+   Components: mark, prints, placeholders, dialogs, lightbox, chrome
+   ───────────────────────────────────────────────────────────── */
+
+/* ── The mark ──────────────────────────────────────────────── */
+.mark {
+  display: inline-block;
+  vertical-align: middle;
+  overflow: visible;
+  flex: none;
+}
+.mark__group {
+  isolation: isolate;
+}
+.mark__a {
+  fill: var(--lavender);
+}
+.mark__b {
+  fill: var(--terracotta);
+  mix-blend-mode: multiply;
+}
+.mark__a,
+.mark__b {
+  transition: transform var(--dur-story) var(--ease-out);
+}
+.mark--breathing .mark__a {
+  animation: mark-a 2.4s var(--ease-in-out) 2 alternate;
+}
+.mark--breathing .mark__b {
+  animation: mark-b 2.4s var(--ease-in-out) 2 alternate;
+}
+@keyframes mark-a {
+  from {
+    transform: translateX(-3px);
+  }
+  to {
+    transform: translateX(2px);
+  }
+}
+@keyframes mark-b {
+  from {
+    transform: translateX(3px);
+  }
+  to {
+    transform: translateX(-2px);
+  }
+}
+
+/* ── Prints ────────────────────────────────────────────────── */
+.print {
+  display: block;
+  margin: 0;
+}
+.print__button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  text-align: inherit;
+}
+.print__frame {
+  position: relative;
+  display: block;
+  padding: var(--print-border);
+  background: var(--white);
+  box-shadow:
+    0 1px 1px rgb(73 59 80 / 0.08),
+    0 14px 30px -16px rgb(73 59 80 / 0.42);
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.print__button .print__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 26px 44px -20px rgb(73 59 80 / 0.5);
+  opacity: 0;
+  transition: opacity var(--dur-ui) var(--ease-out);
+  pointer-events: none;
+}
+.print__button:focus-visible .print__frame {
+  transform: translateY(calc(var(--shift-sm) * -1.25));
+}
+.print__button:focus-visible .print__frame::after {
+  opacity: 1;
+}
+.print__button:active .print__frame {
+  transform: scale(0.985);
+  transition-duration: var(--dur-micro-exit);
+}
+.print__button:focus-visible .print__frame {
+  transform: translateY(-5px);
+  box-shadow:
+    0 1px 1px rgb(73 59 80 / 0.08),
+    0 26px 44px -20px rgb(73 59 80 / 0.5);
+}
+@media (hover: hover) {
+  .print__button:hover .print__frame {
+    transform: translateY(calc(var(--shift-sm) * -1.25));
+  }
+  .print__button:hover .print__frame::after {
+    opacity: 1;
+  }
+}
+.print__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--aspect);
+  object-fit: cover;
+  background: var(--sand);
+  opacity: 0;
+  transition: opacity var(--dur-reveal) var(--ease-out);
+}
+.print__frame.is-loaded .print__img {
+  opacity: 1;
+}
+/* A pale wash over the photo that lifts a beat later — the print "developing". Opacity only. */
+.print__frame::before {
+  content: '';
+  position: absolute;
+  inset: var(--print-border);
+  z-index: 1;
+  background: rgb(247 241 232 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+.print__frame:has(.print__img)::before {
+  opacity: 1;
+  transition: opacity var(--dur-story) var(--ease-out) var(--dur-ui);
+}
+.print__frame.is-loaded::before {
+  opacity: 0;
+}
+.print__stamp {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--print-border) + 0.75em);
+  bottom: calc(var(--print-border) + 0.55em);
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 0.55rem + 0.3vw, 0.82rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em;
+  color: var(--stamp);
+  text-shadow:
+    0 0 1px rgb(255 120 40 / 0.9),
+    0 0 7px rgb(255 140 60 / 0.55);
+  pointer-events: none;
+}
+.print__caption {
+  display: flex;
+  gap: 0.7em;
+  align-items: baseline;
+  margin-top: 0.85rem;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.print__label {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.print__text {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+/* ── Unframed photographs (Picture) ───────────────────────────
+   Fills whatever box it is given; the box decides size and shape. */
+.pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  background: color-mix(in srgb, var(--sand) 70%, var(--bg));
+  color: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button.pic {
+  cursor: zoom-in;
+}
+.pic__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--dur-story) var(--ease-out);
+}
+.pic__img.is-loaded {
+  opacity: 1;
+}
+.pic .ph {
+  height: 100%;
+}
+
+/* A strip of washi tape holding a print to the page: translucent butter, torn ends. */
+.tape {
+  position: absolute;
+  top: -0.85rem;
+  left: 50%;
+  z-index: 3;
+  width: clamp(4.5rem, 30%, 6.5rem);
+  height: 1.6rem;
+  translate: -50% 0;
+  rotate: -5deg;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.14) 0 2px, transparent 2px 7px),
+    rgb(232 207 140 / 0.72);
+  clip-path: polygon(0 12%, 3% 0, 7% 9%, 11% 1%, 89% 4%, 93% 0, 97% 10%, 100% 2%, 98% 52%, 100% 96%, 95% 88%, 91% 100%, 6% 96%, 3% 100%, 0 90%, 2% 50%);
+  pointer-events: none;
+}
+
+/* ── Placeholders (clearly marked: real photographs go here) ── */
+.ph {
+  --ph-bg: color-mix(in srgb, var(--sage) 50%, var(--paper));
+  position: relative;
+  display: grid;
+  align-items: end;
+  width: 100%;
+  aspect-ratio: var(--aspect, 4/5);
+  overflow: hidden;
+  background: var(--ph-bg);
+  color: var(--plum);
+  text-align: left;
+}
+.ph--sage {
+  --ph-bg: color-mix(in srgb, var(--sage) 52%, var(--paper));
+}
+.ph--lavender {
+  --ph-bg: color-mix(in srgb, var(--lavender) 55%, var(--paper));
+}
+.ph--terracotta {
+  --ph-bg: color-mix(in srgb, var(--terracotta) 55%, var(--paper));
+}
+.ph--sand {
+  --ph-bg: color-mix(in srgb, var(--sand) 70%, var(--paper));
+}
+.ph--butter {
+  --ph-bg: color-mix(in srgb, var(--butter) 55%, var(--paper));
+}
+.ph__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ph__sun {
+  fill: var(--paper);
+  opacity: 0.7;
+}
+.ph__band {
+  fill: var(--plum);
+}
+.ph__band--1 {
+  opacity: 0.06;
+}
+.ph__band--2 {
+  opacity: 0.09;
+}
+.ph__band--3 {
+  opacity: 0.13;
+}
+.ph__text {
+  position: relative;
+  display: grid;
+  gap: 0.3em;
+  padding: 0.85em 0.95em;
+}
+.ph__label {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.ph__file {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: clamp(0.58rem, 0.55rem + 0.15vw, 0.68rem);
+  line-height: 1.3;
+  opacity: 0.72;
+  overflow-wrap: anywhere;
+}
+.ph--compact .ph__label {
+  font-size: 0.6rem;
+}
+
+/* ── Dialogs ───────────────────────────────────────────────── */
+.modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--plum);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.modal::backdrop {
+  background: transparent;
+}
+.modal[open] {
+  animation: modal-in var(--dur-large) var(--ease-out) both;
+}
+.modal.is-closing {
+  animation: modal-out var(--dur-large-exit) var(--ease-in) both;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.close-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    background-color var(--dur-micro);
+}
+.close-btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+@media (hover: hover) {
+  .close-btn:hover {
+    transform: rotate(90deg);
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+/* ── Lightbox ──────────────────────────────────────────────── */
+.lightbox {
+  color: var(--paper);
+}
+.lightbox.is-closing {
+  animation: none;
+}
+.lightbox__layout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: max(0.9rem, env(safe-area-inset-top)) var(--gutter) max(1.1rem, env(safe-area-inset-bottom));
+  background: rgb(43 34 49 / 0.95);
+}
+.lightbox.is-closing .lightbox__layout {
+  animation: scrim-out var(--dur-large-exit) var(--ease-in) both;
+}
+.lightbox.is-closing .lightbox__top,
+.lightbox.is-closing .lightbox__bottom {
+  opacity: 0;
+  transition: opacity var(--dur-ui-exit) var(--ease-in);
+}
+@keyframes scrim-out {
+  to {
+    background-color: rgb(43 34 49 / 0);
+  }
+}
+.lightbox__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lightbox__count {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+}
+.lightbox__stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 1rem 0;
+  touch-action: pan-y;
+}
+.lightbox__photo {
+  display: grid;
+  max-width: 100%;
+  max-height: 100%;
+  padding: clamp(6px, 0.9vw, 12px);
+  background: var(--white);
+  box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.6);
+  animation: lb-swap var(--dur-ui) var(--ease-out);
+}
+@keyframes lb-swap {
+  from {
+    opacity: 0.4;
+  }
+}
+.lightbox__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(86vw, 1500px);
+  max-height: calc(100dvh - 12.5rem);
+  object-fit: contain;
+  user-select: none;
+}
+.lightbox__ph {
+  display: block;
+  width: min(78vw, calc((100dvh - 14rem) * 0.8), 34rem);
+}
+.lightbox__bottom {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+.lightbox__caption {
+  grid-column: 2;
+  display: grid;
+  gap: 0.25rem;
+  text-align: center;
+}
+.lightbox__plate {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.lightbox__text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-md);
+  line-height: 1.3;
+}
+.lightbox__meta {
+  font-size: var(--fs-sm);
+  opacity: 0.75;
+}
+.lightbox__nav {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid rgb(247 241 232 / 0.4);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro),
+    border-color var(--dur-micro);
+}
+.lightbox__nav:last-child {
+  grid-column: 3;
+}
+@media (hover: hover) {
+  .lightbox__nav:hover {
+    background: rgb(247 241 232 / 0.1);
+    border-color: var(--paper);
+  }
+}
+.lightbox__nav svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Header, progress line, chapter rail ───────────────────── */
+.chrome {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: calc(var(--header-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
+  pointer-events: none;
+}
+.chrome::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1.6rem;
+  z-index: -1;
+  background: linear-gradient(var(--bg) 45%, color-mix(in srgb, var(--bg) 0%, transparent));
+  opacity: 0;
+  transition: opacity var(--dur-ui);
+  pointer-events: none;
+}
+.is-scrolled .chrome::before {
+  opacity: 0.97;
+}
+.chrome > * {
+  pointer-events: auto;
+}
+.chrome__progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  pointer-events: none;
+}
+.chrome__bar {
+  height: 100%;
+  background: currentColor;
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+/* Mirrors the reader's own scrolling 1:1, so it stays under reduced motion too. */
+@supports (animation-timeline: scroll()) {
+  .chrome__bar {
+    animation: grow-x 1ms linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+.chrome__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* Centred on the page itself, not in the space left between the logo and the buttons. */
+.chrome__now {
+  position: absolute;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + var(--header-h) / 2);
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.75rem;
+  max-width: 34vw;
+  min-width: 0;
+  transform: translate(-50%, -50%);
+  font-size: var(--fs-xs);
+  opacity: 0;
+  transition: opacity var(--dur-ui);
+  white-space: nowrap;
+}
+.is-scrolled .chrome__now {
+  opacity: 1;
+}
+.chrome__now-label {
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.chrome__now-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-sm);
+  animation: now-in var(--dur-ui) var(--ease-out);
+}
+@keyframes now-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-sm));
+  }
+}
+.chrome__sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: auto;
+  margin-right: 1.4rem;
+  padding: 0.7rem 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.chrome__sound-icon {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.8rem;
+}
+/* Three level bars. On: varied heights. Off: flat and dimmed. A state change, not a loop. */
+.chrome__sound-icon i {
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: 50% 100%;
+  scale: 1 0.18;
+  opacity: 0.55;
+  transition:
+    scale var(--dur-ui) var(--ease-out),
+    opacity var(--dur-ui) var(--ease-out);
+}
+.chrome__sound.is-on .chrome__sound-icon i {
+  opacity: 1;
+}
+.chrome__sound.is-on .chrome__sound-icon i:nth-child(1) {
+  scale: 1 0.55;
+}
+.chrome__sound.is-on .chrome__sound-icon i:nth-child(2) {
+  scale: 1 1;
+  transition-delay: var(--stagger);
+}
+.chrome__sound.is-on .chrome__sound-icon i:nth-child(3) {
+  scale: 1 0.75;
+  transition-delay: calc(var(--stagger) * 2);
+}
+.chrome__sound:not(.is-on) .chrome__sound-label {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.chrome__contents {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.chrome__burger {
+  width: 1.35rem;
+  height: 0.5rem;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform-origin: 100% 50%;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+@media (hover: hover) {
+  .chrome__contents:hover .chrome__burger {
+    transform: scaleX(1.25);
+  }
+}
+@media (max-width: 860px) {
+  .chrome__now,
+  .chrome__title {
+    display: none;
+  }
+}
+
+.rail {
+  position: fixed;
+  right: clamp(0.6rem, 1.2vw, 1.4rem);
+  top: 50%;
+  z-index: 39;
+  display: none;
+  transform: translateY(-50%);
+}
+@media (min-width: 1100px) {
+  .rail {
+    display: block;
+  }
+}
+.rail ol {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+.rail__tick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  text-decoration: none;
+}
+.rail__tick::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    opacity var(--dur-micro);
+}
+@media (hover: hover) {
+  .rail__tick:hover::before {
+    opacity: 0.9;
+    transform: scale(1.5);
+  }
+}
+.rail__tick.is-active::before {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  opacity: 1;
+}
+.rail__label {
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  padding: 0.3rem 0.65rem;
+  background: var(--bg);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition:
+    opacity var(--dur-micro),
+    transform var(--dur-ui) var(--ease-out);
+}
+.rail__num {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-right: 0.35rem;
+}
+.rail__tick:focus-visible .rail__label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+@media (hover: hover) {
+  .rail__tick:hover .rail__label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+/* ── Contents sheet ────────────────────────────────────────── */
+.contents__sheet {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--plum);
+}
+.contents__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) 4rem;
+}
+.contents__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgb(73 59 80 / 0.25);
+}
+.contents__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+}
+.contents__sub {
+  max-width: 34rem;
+  margin-top: 1.2rem;
+  font-size: var(--fs-sm);
+  color: rgb(73 59 80 / 0.75);
+}
+.contents__list {
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.contents__item a {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgb(73 59 80 / 0.14);
+  text-decoration: none;
+}
+.contents[open] .contents__item {
+  animation: contents-in var(--dur-ui) var(--ease-out) both;
+  animation-delay: calc(min(var(--i) * var(--stagger), var(--stagger-max)) + 60ms);
+}
+@keyframes contents-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-md));
+  }
+}
+.contents__num {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.contents__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 340;
+  line-height: 1.15;
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    font-variation-settings var(--dur-ui);
+}
+.contents__item a:focus-visible .contents__name {
+  font-style: italic;
+  transform: translateX(0.4rem);
+}
+@media (hover: hover) {
+  .contents__item a:hover .contents__name {
+    font-style: italic;
+    transform: translateX(0.4rem);
+  }
+}
+.contents__here {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--terracotta-deep);
+}
+.contents__item.is-active .contents__num::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--butter);
+  vertical-align: 0.05em;
+}
+@media (max-width: 600px) {
+  .contents__item a {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+  .contents__here {
+    display: none;
+  }
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Scroll-lit text (ScrubText) ─────────────────────────────
+   Each word goes from faint to full as the paragraph scrolls up, a few words
+   overlapping at a time. Opacity only. Without JS, --p is unset and all words show. */
+.scrub__w {
+  opacity: clamp(0.16, calc((var(--p, 1) * (var(--n) + 3) - var(--i)) / 3), 1);
+}
+
+/* ── Scroll-scrubbed photo and hero motion (CSS scroll timelines) ─────────
+   Compositor-only (scale, translate, opacity), no script per frame.
+   Browsers without scroll timelines (older Safari, Firefox) show everything
+   static and in its final state. Off under reduced motion. */
+.print__clip {
+  display: block;
+  overflow: clip; /* clip, not hidden: hidden would become the view() scroll container */
+}
+@keyframes print-settle {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes hero-recede {
+  to {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 -5vh;
+  }
+}
+@keyframes hero-print-recede {
+  to {
+    opacity: 0.35;
+    scale: 0.92;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Photos start slightly zoomed and settle into their frame as they scroll in. */
+    .print__img {
+      animation: print-settle 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+    /* The opening title and photo recede as the page scrolls past them. */
+    .opening__title {
+      transform-origin: 0 100%;
+      animation: hero-recede 1ms linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .opening__photo .pic {
+      animation: hero-print-recede 1ms linear both;
+      animation-timeline: view();
+      animation-range: exit 10% exit 100%;
+    }
+  }
+}
+
+/* ── Epicycles: a line drawn by circles turning on circles ──── */
+.epicycles {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--epi-ratio);
+}
+.epicycles canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* sized and placed inline: it bleeds past the frame by the circles' reach */
+.epicycles .epicycles__machine {
+  inset: auto;
+}
+/* Once the line closes, the machinery fades away and leaves the drawing. */
+.epicycles__machine {
+  transition: opacity var(--dur-story) var(--ease-out);
+}
+.epicycles.is-done .epicycles__machine {
+  opacity: 0;
+}
+.epicycles__progress {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -1.1rem;
+  height: 1px;
+  overflow: clip;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  transition: opacity var(--dur-reveal) var(--ease-out);
+}
+.epicycles__bar {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.epicycles.is-done .epicycles__progress {
+  opacity: 0;
+}

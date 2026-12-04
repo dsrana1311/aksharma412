@@ -1,0 +1,939 @@
+/* ─────────────────────────────────────────────────────────────
+   Chapter 04 · Books, wrapped
+   Each book is a parcel: paper printed with the two-circle mark,
+   striped string, a bow and a numbered tag. Read the clues, guess,
+   unwrap. Only transform and opacity move.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── The parcel ─────────────────────────────────────────────── */
+.parcel {
+  /* paper colour and the ink of its printed rings */
+  --paper-c: var(--sand);
+  --pattern: rgb(73 59 80 / 0.12);
+  /* baker's string */
+  --twine-a: var(--paper);
+  --twine-b: var(--terracotta-deep);
+  /* where the string crosses, from the top */
+  --knot-y: 38%;
+  /* per-book head start when several unwrap at once */
+  --delay: 0ms;
+
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  container-type: inline-size;
+  transform-origin: 50% 100%;
+}
+.parcel--plum {
+  --paper-c: var(--plum);
+  --pattern: rgb(247 241 232 / 0.14);
+}
+.parcel--terracotta {
+  --paper-c: var(--terracotta);
+}
+.parcel--lavender {
+  --paper-c: var(--lavender);
+}
+.parcel--sage {
+  --paper-c: var(--sage);
+}
+.parcel--butter {
+  --paper-c: var(--butter);
+}
+
+/* the book underneath */
+.parcel__book {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1px 3px 3px 1px;
+  background: var(--sand);
+  box-shadow:
+    inset 4px 0 0 rgb(0 0 0 / 0.12),
+    0 14px 22px -14px rgb(73 59 80 / 0.7);
+  transform: scale(0.965);
+  transition: transform var(--dur-ui) var(--ease-out) var(--delay);
+}
+.parcel__book img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+/* one sweep of light across the cover as it is revealed */
+.parcel__book::after {
+  content: '';
+  position: absolute;
+  inset: -10% -60%;
+  background: linear-gradient(100deg, transparent 38%, rgb(255 255 255 / 0.5) 50%, transparent 62%);
+  transform: translateX(-75%);
+  pointer-events: none;
+}
+.parcel__book--plain {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12cqw 9cqw;
+  background: var(--spine);
+  color: var(--spine-ink);
+}
+.parcel__plain-title {
+  font-family: var(--font-display);
+  font-size: 11cqw;
+  font-style: italic;
+  line-height: 1.1;
+}
+.parcel__plain-author {
+  font-size: 6cqw;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* the wrapping */
+.parcel__wrap {
+  position: absolute;
+  inset: 0;
+  perspective: 260cqw;
+  pointer-events: none;
+}
+.parcel__flap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  transform-style: preserve-3d;
+  transition:
+    transform var(--dur-reveal) var(--ease-out) var(--delay),
+    opacity var(--dur-ui) linear var(--delay);
+}
+.parcel__flap--l {
+  left: 0;
+  transform-origin: 0 50%;
+}
+.parcel__flap--r {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+.parcel__flap::before,
+.parcel__flap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+/* outside: printed paper. The tile (16.5cqw) divides the right flap's offset (49.5cqw)
+   exactly, so the print lines up across the seam. */
+.parcel__flap::before {
+  --ring: 3.4cqw;
+  --line: 0.5cqw;
+  --tile: 16.5cqw;
+  --rings:
+    radial-gradient(circle at 39% 50%, transparent var(--ring), var(--pattern) var(--ring) calc(var(--ring) + var(--line)), transparent calc(var(--ring) + var(--line) + 0.15cqw)),
+    radial-gradient(circle at 61% 50%, transparent var(--ring), var(--pattern) var(--ring) calc(var(--ring) + var(--line)), transparent calc(var(--ring) + var(--line) + 0.15cqw));
+  background:
+    var(--fold),
+    linear-gradient(115deg, rgb(255 255 255 / 0.16), transparent 34% 66%, rgb(0 0 0 / 0.08)),
+    var(--rings),
+    var(--rings),
+    var(--paper-c);
+  background-size:
+    100% 100%,
+    100% 100%,
+    var(--tile) var(--tile),
+    var(--tile) var(--tile),
+    var(--tile) var(--tile),
+    var(--tile) var(--tile),
+    auto;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    calc(var(--tile) / 2) calc(var(--tile) / 2),
+    calc(var(--tile) / 2) calc(var(--tile) / 2),
+    0 0;
+  box-shadow:
+    inset 0 0 3cqw rgb(0 0 0 / 0.07),
+    inset 0 0 0 0.4cqw rgb(255 255 255 / 0.05);
+}
+/* folded corners where the paper tucks round the book */
+.parcel__flap--l::before {
+  --fold:
+    linear-gradient(135deg, rgb(0 0 0 / 0.1) 0 6cqw, transparent 6.2cqw),
+    linear-gradient(45deg, rgb(0 0 0 / 0.1) 0 6cqw, transparent 6.2cqw);
+  border-radius: 1px 0 0 1px;
+}
+.parcel__flap--r::before {
+  --fold:
+    linear-gradient(225deg, rgb(0 0 0 / 0.1) 0 6cqw, transparent 6.2cqw),
+    linear-gradient(-45deg, rgb(0 0 0 / 0.1) 0 6cqw, transparent 6.2cqw);
+  border-radius: 0 3px 3px 0;
+  box-shadow:
+    inset 0 0 3cqw rgb(0 0 0 / 0.07),
+    -0.6cqw 0 1.2cqw -0.3cqw rgb(0 0 0 / 0.2);
+}
+/* inside of the paper, seen as the flaps swing open */
+.parcel__flap::after {
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.06), transparent 40%),
+    color-mix(in srgb, var(--paper-c) 35%, var(--paper));
+}
+
+/* string */
+.parcel__twine {
+  position: absolute;
+  box-shadow: 0 0.5cqw 0.9cqw rgb(0 0 0 / 0.22);
+  /* re-wrapping: the string goes back on last */
+  transition:
+    transform var(--dur-ui) var(--ease-out) calc(var(--delay) + var(--dur-reveal) * 0.75),
+    opacity var(--dur-ui) linear calc(var(--delay) + var(--dur-reveal) * 0.75);
+}
+.parcel__twine--v {
+  top: -1.5%;
+  bottom: -1.5%;
+  left: 50%;
+  width: 3cqw;
+  margin-left: -1.5cqw;
+  background: repeating-linear-gradient(-55deg, var(--twine-a) 0 1.7cqw, var(--twine-b) 1.7cqw 2.7cqw);
+}
+.parcel__twine--h {
+  top: var(--knot-y);
+  left: -1.5%;
+  right: -1.5%;
+  height: 3cqw;
+  margin-top: -1.5cqw;
+  background: repeating-linear-gradient(35deg, var(--twine-a) 0 1.7cqw, var(--twine-b) 1.7cqw 2.7cqw);
+}
+
+/* the tag, hanging from the knot */
+.parcel__tag {
+  --tag-at: translate(2.5cqw, 0) rotate(16deg);
+  position: absolute;
+  top: calc(var(--knot-y) - 8.5cqw);
+  left: 50%;
+  width: 34cqw;
+  height: 17cqw;
+  transform-origin: 0 50%;
+  transform: var(--tag-at);
+  filter: drop-shadow(0 0.8cqw 1cqw rgb(0 0 0 / 0.2));
+  transition:
+    transform var(--dur-ui) var(--ease-out) calc(var(--delay) + var(--dur-reveal) * 0.75),
+    opacity var(--dur-ui) linear calc(var(--delay) + var(--dur-reveal) * 0.75);
+}
+.parcel__tag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 50%, var(--paper-c) 0 1.5cqw, rgb(73 59 80 / 0.35) 1.5cqw 2cqw, transparent 2.1cqw),
+    var(--white);
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 20% 100%, 0 50%);
+}
+.parcel__tag-no {
+  position: absolute;
+  inset: 0 0 0 22%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 12cqw;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--plum);
+}
+
+/* the bow */
+.parcel__bow {
+  position: absolute;
+  top: var(--knot-y);
+  left: 50%;
+  width: 40cqw;
+  height: auto;
+  overflow: visible;
+  transform: translate(-50%, -45.45%); /* the knot (32, 20 of 64 × 44) on the crossing */
+  filter: drop-shadow(0 0.6cqw 0.8cqw rgb(0 0 0 / 0.25));
+  transition:
+    transform var(--dur-ui) var(--ease-spring) calc(var(--delay) + var(--dur-reveal) * 0.9),
+    opacity var(--dur-ui) linear calc(var(--delay) + var(--dur-reveal) * 0.9);
+}
+.parcel__bow path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.parcel__bow-edge path {
+  stroke: var(--twine-b);
+  stroke-width: 6.4;
+}
+.parcel__bow-face path {
+  stroke: var(--twine-a);
+  stroke-width: 3.8;
+}
+.parcel__bow-knot {
+  fill: var(--twine-a);
+  stroke: var(--twine-b);
+  stroke-width: 1.4;
+}
+
+/* ── Unwrapping ─────────────────────────────────────────────────
+   1 the bow pulls loose and the tag drops · 2 the string slides off ·
+   3 the paper swings open towards you · 4 the cover settles and catches the light.
+   (Removing .is-open plays it backwards, with the string tied last.) */
+.parcel.is-open .parcel__bow {
+  opacity: 0;
+  transform: translate(-50%, -45.45%) scale(0.3) rotate(-25deg);
+  transition:
+    transform var(--dur-ui) var(--ease-in) var(--delay),
+    opacity var(--dur-ui) linear var(--delay);
+}
+.parcel.is-open .parcel__tag {
+  opacity: 0;
+  transform: var(--tag-at) translate(-4cqw, 26cqw) rotate(34deg);
+  transition:
+    transform var(--dur-reveal) var(--ease-in) var(--delay),
+    opacity var(--dur-reveal) linear calc(var(--delay) + 120ms);
+}
+.parcel.is-open .parcel__twine {
+  opacity: 0;
+  transition:
+    transform var(--dur-reveal) var(--ease-in) calc(var(--delay) + 90ms),
+    opacity var(--dur-ui) linear calc(var(--delay) + 260ms);
+}
+.parcel.is-open .parcel__twine--v {
+  transform: translateY(16%);
+}
+.parcel.is-open .parcel__twine--h {
+  transform: translateX(18%);
+}
+.parcel.is-open .parcel__flap {
+  opacity: 0;
+  transition:
+    transform var(--dur-story) var(--ease-in-out) calc(var(--delay) + 220ms),
+    opacity calc(var(--dur-story) * 0.35) linear calc(var(--delay) + 220ms + var(--dur-story) * 0.62);
+}
+.parcel.is-open .parcel__flap--l {
+  transform: rotateY(-118deg);
+}
+.parcel.is-open .parcel__flap--r {
+  transform: rotateY(118deg);
+}
+.parcel.is-open .parcel__book {
+  transform: none;
+  transition: transform var(--dur-story) var(--ease-out) calc(var(--delay) + 420ms);
+}
+.parcel.is-open .parcel__book::after {
+  transform: translateX(75%);
+  transition: transform var(--dur-story) var(--ease-in-out) calc(var(--delay) + 640ms);
+}
+
+/* ── The shelf ──────────────────────────────────────────────── */
+.ch04__text + .bookshelf {
+  margin-top: var(--block-gap);
+}
+.shelf {
+  --plank: 8px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  column-gap: clamp(0.9rem, 2.6vw, 2.25rem);
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 3rem clamp(0.5rem, 2.5vw, 2rem) 0;
+  list-style: none;
+  border-bottom: var(--plank) solid var(--plum);
+}
+/* the plank's shadow (a box-shadow on the list itself would tint the whole shelf area) */
+.shelf::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--plank) * -1);
+  height: var(--plank);
+  box-shadow: 0 12px 16px -8px rgb(73 59 80 / 0.45);
+  pointer-events: none;
+}
+.shelf.is-cascading .parcel {
+  --delay: calc(var(--i) * 140ms);
+}
+.shelf__slot {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-width: 0;
+}
+.shelf__reveal {
+  width: calc(100% * var(--h, 1));
+}
+.shelf__book {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: translate var(--dur-ui) var(--ease-out);
+}
+.shelf__book:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 5px;
+  translate: 0 -0.6rem;
+}
+@media (hover: hover) {
+  .shelf__book:hover {
+    translate: 0 -0.7rem;
+  }
+  /* a wrapped parcel gives a little shake when you point at it */
+  .shelf__book:hover .parcel:not(.is-open) {
+    animation: parcel-shake 720ms var(--ease-in-out);
+  }
+}
+@keyframes parcel-shake {
+  15% {
+    rotate: -3deg;
+  }
+  35% {
+    rotate: 2.4deg;
+  }
+  55% {
+    rotate: -1.4deg;
+  }
+  75% {
+    rotate: 0.6deg;
+  }
+}
+
+/* what the pointed-at parcel's tag says */
+.shelf__caption {
+  display: grid;
+  place-items: center;
+  min-height: 4.6em;
+  max-width: 44rem;
+  margin: 1.5rem auto 0;
+  text-align: center;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.shelf__caption-line {
+  animation: caption-in var(--dur-ui) var(--ease-out);
+}
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-sm));
+  }
+}
+.shelf__caption-no {
+  margin-right: 0.7em;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-style: italic;
+}
+.shelf__caption-label {
+  margin-right: 0.7em;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.shelf__caption-clue {
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  font-style: italic;
+}
+.shelf__caption-clue em {
+  font-style: normal;
+}
+.shelf__caption-line > em {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+}
+.shelf__caption-soft {
+  color: var(--ink-soft);
+}
+.shelf__hint--touch {
+  display: none;
+}
+@media (hover: none) {
+  .shelf__hint--pointer {
+    display: none;
+  }
+  .shelf__hint--touch {
+    display: inline;
+  }
+}
+
+.shelf__progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1.2rem;
+  margin-top: 0.6rem;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+}
+.shelf__dots {
+  display: flex;
+  gap: 0.45rem;
+}
+.shelf__dot {
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 1px solid rgb(73 59 80 / 0.5);
+  border-radius: 50%;
+  background: transparent;
+  transition:
+    background-color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out);
+}
+.shelf__dot.is-on {
+  background: var(--dot);
+}
+.shelf__progress.is-cascading .shelf__dot {
+  transition-delay: calc(var(--i) * 140ms + var(--dur-reveal) * 0.6);
+}
+.shelf__dot--plum {
+  --dot: var(--plum);
+}
+.shelf__dot--terracotta {
+  --dot: var(--terracotta);
+}
+.shelf__dot--lavender {
+  --dot: var(--lavender);
+}
+.shelf__dot--sage {
+  --dot: var(--sage);
+}
+.shelf__dot--butter {
+  --dot: var(--butter);
+}
+.shelf__dot--sand {
+  --dot: var(--sand);
+}
+.shelf__textbtn {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: none;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+}
+.shelf__textbtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* only once every book is unwrapped */
+.bookshelf .ch04__closing {
+  max-width: 28ch;
+  margin: clamp(2.5rem, 6vh, 4rem) auto 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* phones: a small bookcase, three to a shelf */
+@media (max-width: 620px) {
+  .shelf {
+    --shelf-gap: clamp(1rem, 5vw, 1.5rem);
+    --plank: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--shelf-gap);
+    row-gap: calc(var(--plank) + 2.6rem);
+    padding: 1.5rem 0 var(--plank);
+    border-bottom: 0;
+    overflow: clip;
+  }
+  .shelf::after {
+    display: none;
+  }
+  .shelf__slot {
+    position: relative;
+  }
+  /* each book carries its piece of the plank; together they read as one shelf */
+  .shelf__slot::after {
+    content: '';
+    position: absolute;
+    bottom: calc(var(--plank) * -1);
+    left: calc(var(--shelf-gap) / -2);
+    right: calc(var(--shelf-gap) / -2);
+    height: var(--plank);
+    background: linear-gradient(rgb(255 255 255 / 0.14) 0 1px, transparent 1px), var(--plum);
+    box-shadow: 0 10px 14px -8px rgb(73 59 80 / 0.45);
+    pointer-events: none;
+  }
+  .shelf__slot:nth-child(3n + 1)::after {
+    left: 0;
+  }
+  .shelf__slot:nth-child(3n)::after,
+  .shelf__slot:last-child::after {
+    right: -100vw;
+  }
+  .shelf__book:active {
+    translate: 0 -0.35rem;
+  }
+  .shelf__caption {
+    min-height: 3em;
+  }
+}
+
+/* ── The card a parcel opens into ──────────────────────────── */
+.bookstage__sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--gutter);
+  background: rgb(43 34 49 / 0.64);
+}
+.bookstage__frame {
+  width: min(60rem, 100%);
+  margin: auto;
+}
+.bookstage__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  background: var(--paper);
+  color: var(--plum);
+  box-shadow: 0 40px 100px -40px rgb(0 0 0 / 0.55);
+  animation: q-in var(--dur-large) var(--ease-out) both;
+}
+.bookstage__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+  background: color-mix(in srgb, var(--stage-tint, var(--sand)) 32%, var(--paper));
+}
+.bookstage__visual.is-wrapped {
+  cursor: pointer;
+}
+.bookstage__parcel {
+  width: min(14.5rem, 52vw);
+}
+@media (hover: hover) {
+  .bookstage__visual.is-wrapped:hover .parcel {
+    animation: parcel-shake 720ms var(--ease-in-out);
+  }
+}
+.bookstage__tap {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(73 59 80 / 0.72);
+}
+
+.bookstage__text {
+  display: grid;
+  align-content: center;
+  align-content: safe center;
+  gap: 0.9rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+.bookstage__kicker {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.bookstage__q {
+  padding-right: 2.5rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 330;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  outline: none;
+}
+.bookstage__clues {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.3rem;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid rgb(73 59 80 / 0.18);
+  list-style: none;
+}
+.bookstage__clue {
+  display: grid;
+  gap: 0.35rem;
+}
+.bookstage__label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(73 59 80 / 0.82);
+}
+.bookstage__label-no {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.64rem;
+  letter-spacing: 0;
+}
+.bookstage__clue-text {
+  padding-left: 2rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-style: italic;
+  line-height: 1.4;
+  animation: q-in var(--dur-reveal) var(--ease-out) both;
+}
+.bookstage__clue-text em {
+  font-style: normal;
+}
+.bookstage__clue.is-locked .bookstage__label {
+  color: rgb(73 59 80 / 0.55);
+}
+/* a clue still under wraps: its label shows, the words don't */
+.bookstage__clue-hidden {
+  display: block;
+  width: min(80%, 19rem);
+  height: 0.62rem;
+  margin: 0.3rem 0 0.15rem 2rem;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, rgb(73 59 80 / 0.12) 0 2.7rem, transparent 2.7rem 3.2rem);
+}
+.bookstage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+}
+.bookstage__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.3rem;
+  border: 1px solid var(--plum);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--plum);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+.bookstage__btn--solid {
+  background: var(--plum);
+  color: var(--paper);
+}
+@media (hover: hover) {
+  .bookstage__btn:hover {
+    background: rgb(73 59 80 / 0.08);
+  }
+  .bookstage__btn--solid:hover {
+    background: #382d3e;
+  }
+}
+.bookstage__btn:disabled,
+.bookstage__btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+.bookstage__left {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  opacity: 0.75;
+}
+.bookstage__aside {
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: rgb(73 59 80 / 0.75);
+}
+
+/* after the paper comes off */
+.bookstage__reveal {
+  display: grid;
+  gap: 0.7rem;
+  animation: q-in var(--dur-reveal) var(--ease-out) both;
+}
+.bookstage__title-wrap {
+  padding-right: 2.5rem;
+  outline: none;
+}
+.bookstage__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 330;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.bookstage__author {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-style: italic;
+}
+.bookstage__meta {
+  font-size: var(--fs-sm);
+  color: rgb(73 59 80 / 0.72);
+}
+.bookstage__note {
+  line-height: 1.6;
+}
+.bookstage__was {
+  margin-top: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(73 59 80 / 0.18);
+}
+.bookstage__was-title {
+  margin-bottom: 0.6rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.bookstage__was ol {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: rgb(73 59 80 / 0.86);
+}
+.bookstage__was-label {
+  margin-right: 0.25em;
+  font-weight: 600;
+}
+.bookstage__was-label::after {
+  content: ' ·';
+  font-weight: 400;
+}
+
+/* desktop: a fixed-height card, so nothing jumps while the paper comes off */
+@media (min-width: 701px) {
+  .bookstage__card {
+    height: min(42rem, calc(100dvh - 2 * var(--gutter) - 4.5rem));
+    min-height: 30rem;
+  }
+  .bookstage__text {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.bookstage__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+}
+.bookstage__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.4rem;
+  color: var(--paper);
+}
+.bookstage__nav button {
+  padding: 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bookstage__pos {
+  font-family: var(--font-display);
+  font-style: italic;
+  opacity: 0.8;
+}
+
+@media (max-width: 700px) {
+  .bookstage__sheet {
+    padding: 0.75rem 0.75rem 1.25rem;
+  }
+  .bookstage__frame {
+    margin: 0 auto auto;
+  }
+  .bookstage__card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .bookstage__visual {
+    padding: 2.4rem 1.5rem 2.6rem;
+  }
+  .bookstage__parcel {
+    width: min(9.5rem, 40vw);
+  }
+  .bookstage__tap {
+    bottom: 0.7rem;
+  }
+  .bookstage__text {
+    padding: 1.5rem 1.35rem 1.75rem;
+  }
+  .bookstage__q,
+  .bookstage__title {
+    font-size: var(--fs-lg);
+  }
+  .bookstage__nav {
+    padding-inline: 0.25rem;
+  }
+}
+
+/* ── Reduced motion: the paper simply fades away; nothing swings, slides or shakes ── */
+@media (prefers-reduced-motion: reduce) {
+  .parcel :is(.parcel__flap, .parcel__twine, .parcel__book),
+  .parcel.is-open :is(.parcel__flap, .parcel__twine, .parcel__book) {
+    transform: none !important;
+  }
+  .parcel .parcel__tag,
+  .parcel.is-open .parcel__tag {
+    transform: var(--tag-at) !important;
+  }
+  .parcel.is-open .parcel__bow,
+  .parcel .parcel__bow {
+    transform: translate(-50%, -45.45%) !important;
+  }
+  .parcel__book::after {
+    display: none;
+  }
+  .shelf__book,
+  .shelf__book:hover,
+  .shelf__book:focus-visible {
+    translate: none;
+  }
+}

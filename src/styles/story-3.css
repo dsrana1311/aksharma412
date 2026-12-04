@@ -1,0 +1,1077 @@
+/* ─────────────────────────────────────────────────────────────
+   Things I saved · Chapter 05 · Chapter 06 · Letter · Ending
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Things I haven't told you I saved · a ledger ──────────── */
+.saved {
+  padding: clamp(6rem, 14vh, 10rem) var(--gutter);
+}
+.saved__sheet {
+  position: relative;
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 5vw, 4rem);
+  background: var(--white);
+  color: var(--plum);
+  rotate: -0.5deg;
+  box-shadow:
+    0 1px 0 rgb(73 59 80 / 0.08),
+    0 34px 60px -40px rgb(73 59 80 / 0.55);
+}
+.saved__stamp {
+  position: absolute;
+  top: clamp(1.25rem, 4vw, 2.75rem);
+  right: clamp(1.25rem, 4vw, 2.75rem);
+  display: grid;
+  place-items: center;
+  width: clamp(4.2rem, 8vw, 5.4rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--terracotta-deep);
+  border-radius: 50%;
+  color: var(--terracotta-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  rotate: 14deg;
+  opacity: 0.78;
+  box-shadow:
+    inset 0 0 0 4px var(--white),
+    inset 0 0 0 5px var(--terracotta-deep);
+}
+.saved__stamp span {
+  translate: 0.14em 0;
+}
+.saved__kicker {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.saved__title {
+  max-width: 17ch;
+  margin: 0.8rem 0 1rem;
+  padding-right: 4.5rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'SOFT' 100;
+}
+.saved__intro {
+  max-width: 42ch;
+  color: rgb(73 59 80 / 0.78);
+}
+.ledger {
+  margin-top: clamp(2rem, 5vh, 3rem);
+}
+.ledger__cols,
+.ledger__button {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr) 7rem 7.5rem 1.4rem;
+  gap: 1rem;
+  align-items: baseline;
+}
+.ledger__cols {
+  padding-bottom: 0.7rem;
+  border-bottom: 1.5px solid var(--plum);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(73 59 80 / 0.7);
+}
+.ledger__row {
+  border-bottom: 1px solid rgb(73 59 80 / 0.14);
+}
+.ledger__h {
+  margin: 0;
+}
+.ledger__button {
+  width: 100%;
+  padding: 1.05rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.ledger__no {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-style: italic;
+  font-variant-numeric: oldstyle-nums;
+}
+.ledger__what {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: 1.3;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+@media (hover: hover) {
+  .ledger__button:hover .ledger__what {
+    font-style: italic;
+    transform: translateX(0.3rem);
+  }
+}
+.ledger__kind,
+.ledger__when {
+  font-size: var(--fs-sm);
+  color: rgb(73 59 80 / 0.72);
+}
+.ledger__icon {
+  position: relative;
+  align-self: center;
+  justify-self: end;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.ledger__icon::before,
+.ledger__icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.ledger__icon::after {
+  transform: rotate(90deg);
+}
+.ledger__row.is-open .ledger__icon::after {
+  transform: rotate(0deg);
+}
+.ledger__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-ui) var(--ease-out);
+}
+.ledger__row.is-open .ledger__panel {
+  grid-template-rows: 1fr;
+}
+.ledger__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.ledger__content {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 0.3rem 0 1.75rem 3.8rem;
+}
+.ledger__content:not(:has(.ledger__img)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ledger__img {
+  display: block;
+  padding: 6px;
+  background: var(--white);
+  box-shadow: 0 12px 24px -16px rgb(73 59 80 / 0.6);
+  rotate: -2deg;
+  --aspect: 4/5;
+}
+.ledger__img img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.ledger__why-label {
+  margin-bottom: 0.35rem;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(73 59 80 / 0.65);
+}
+.ledger__why {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-style: italic;
+  line-height: 1.5;
+}
+.ledger__link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.saved__more {
+  margin-top: 1.5rem;
+  text-align: right;
+  color: var(--terracotta-deep);
+}
+@media (max-width: 700px) {
+  .ledger__cols {
+    display: none;
+  }
+  .ledger__button {
+    grid-template-columns: 2.2rem minmax(0, 1fr) 1.2rem;
+    row-gap: 0.15rem;
+  }
+  .ledger__kind {
+    display: none;
+  }
+  .ledger__when {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: var(--fs-xs);
+  }
+  .ledger__icon {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+  .ledger__content {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    padding-left: 2.2rem;
+    gap: 1rem;
+  }
+  .saved__title {
+    padding-right: 3.5rem;
+  }
+}
+
+/* ── Chapter 06 · butter, the celebration ──────────────────── */
+.ch06 {
+  padding-block: var(--section-y);
+}
+.ch06__head {
+  margin-bottom: var(--head-gap);
+}
+.ch06__num {
+  color: var(--terracotta-deep);
+}
+.ch06__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+.ch06__title .split__row:nth-child(2) {
+  padding-left: 1.2em;
+}
+.ch06__title .split__row:nth-child(3) {
+  padding-left: 2.4em;
+}
+/* Text, then the tree photograph across the whole screen, then the rest of the text. */
+.ch06__body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: start;
+}
+.ch06__text,
+.ch06__later {
+  grid-column: 1 / 7;
+  display: grid;
+  gap: 1.3rem;
+  max-width: 34rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+}
+
+.ch06__glad {
+  margin: 1.2rem 0;
+  font-size: var(--fs-xl);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+}
+.ch06__p--last {
+  font-style: italic;
+}
+/* The tree, in the photograph's own shape (nothing cut away at the sides): edge to edge
+   on a phone, a large centred print on a wider screen. --z (0 → 1, from scroll) pulls
+   the view back from the treetops; the zoom is anchored near the top, so the foot of the
+   tree, and her small figure with arms wide, is what arrives last. */
+.ch06__arch {
+  --arch-w: min(100vw, 66svh);
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: var(--arch-w);
+  margin: clamp(3rem, 8vh, 5rem) calc((100% - var(--arch-w)) / 2);
+}
+.arch {
+  position: relative;
+  aspect-ratio: 1088 / 1446;
+  overflow: clip;
+  background: color-mix(in srgb, var(--sand) 70%, var(--bg));
+}
+.arch__pic .pic__img {
+  transform-origin: 50% 6%;
+  scale: calc(1 + (1 - var(--z, 1)) * 0.8);
+}
+@media (min-width: 761px) {
+  .arch {
+    border-radius: 3px;
+    box-shadow: 0 50px 80px -50px rgb(73 59 80 / 0.65);
+  }
+}
+.ch06__bday {
+  margin-top: calc(var(--block-gap) * 1.4);
+  text-align: center;
+}
+.ch06__bday-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 0.6rem + 11.2vw, 12.5rem);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.ch06__bday-button {
+  padding: 0 0.12em 0.08em;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+.has-art .ch06__bday-button {
+  display: block;
+  width: 100%;
+  padding: 0.1em 0;
+}
+
+/* The title, written by circles: an outline traced by epicycles, then inked. */
+.ch06__art {
+  position: relative;
+  display: block;
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  aspect-ratio: var(--ratio);
+  --epi-ink: var(--plum);
+  --epi-ring: rgb(138 132 182 / 0.6);
+  --epi-arm: rgb(73 59 80 / 0.5);
+  --epi-tip: var(--terracotta-deep);
+  --epi-glow: rgb(232 121 63 / 0.42);
+}
+@media (max-width: 640px) {
+  .ch06__art {
+    width: min(100%, 30rem);
+  }
+}
+.ch06__ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--plum);
+}
+.ch06__glyph {
+  transform-box: fill-box;
+  transform-origin: 50% 62%;
+  transition:
+    opacity var(--dur-story) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out);
+  transition-delay: min(calc(var(--i) * 20ms), var(--stagger-max)), 0s;
+}
+.ch06__glyph--end {
+  fill: var(--terracotta-deep);
+}
+.has-art:not(.is-drawn) .ch06__glyph {
+  opacity: 0;
+}
+.ch06__epi {
+  position: absolute;
+  inset: 0;
+}
+/* the traced outline gives way to the ink */
+.ch06__epi .epicycles__ink {
+  transition: opacity var(--dur-story) var(--ease-out) var(--dur-large);
+}
+.is-drawn .ch06__epi .epicycles__ink {
+  opacity: 0;
+}
+@media (hover: hover) {
+  .is-drawn .ch06__bday-button:hover .ch06__glyph:nth-child(odd) {
+    transform: translateY(-1.5%) rotate(-3deg);
+  }
+  .is-drawn .ch06__bday-button:hover .ch06__glyph:nth-child(even) {
+    transform: translateY(1.2%) rotate(3deg);
+  }
+}
+.is-drawn .ch06__bday-button:active .ch06__glyph {
+  transform: scale(0.96);
+}
+.has-art .ch06__toast {
+  transition:
+    opacity var(--dur-reveal) var(--ease-out) var(--dur-large),
+    transform var(--dur-reveal) var(--ease-out) var(--dur-large);
+}
+.has-art:not(.is-drawn) .ch06__toast {
+  opacity: 0;
+  transform: translateY(var(--shift-md));
+}
+.ch06__word {
+  white-space: nowrap;
+}
+.ch06__letter {
+  display: inline-block;
+  font-style: italic;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    opacity var(--dur-reveal) var(--ease-out);
+  transition-delay: min(calc(var(--i) * 30ms), var(--stagger-max));
+}
+.ch06__letter--end {
+  color: var(--terracotta-deep);
+}
+.js .ch06__bday:not(.is-in) .ch06__letter {
+  opacity: 0;
+  transform: translateY(0.35em) rotate(-8deg);
+}
+@media (hover: hover) {
+  .ch06__bday-button:hover .ch06__letter {
+    transition-delay: 0s;
+  }
+}
+@media (hover: hover) {
+  .ch06__bday-button:hover .ch06__letter:nth-child(odd) {
+    transform: translateY(-0.05em) rotate(-3deg);
+  }
+}
+@media (hover: hover) {
+  .ch06__bday-button:hover .ch06__letter:nth-child(even) {
+    transform: translateY(0.04em) rotate(3deg);
+  }
+}
+.ch06__bday-button:active .ch06__letter {
+  transform: scale(0.96);
+}
+.ch06__toast {
+  margin: clamp(1.25rem, 3vh, 2rem) auto 0;
+  line-height: 1.3;
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-style: italic;
+  font-weight: 300;
+}
+@media (max-width: 900px) {
+  .ch06__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ch06__text,
+  .ch06__later {
+    grid-column: 1 / -1;
+  }
+  .ch06__title .split__row:nth-child(2) {
+    padding-left: 0.6em;
+  }
+  .ch06__title .split__row:nth-child(3) {
+    padding-left: 1.2em;
+  }
+}
+/* phones: small enough that "We Haven't Talked" stays on one line, so the staircase holds */
+@media (max-width: 640px) {
+  .ch06__title {
+    font-size: min(var(--fs-3xl), 9.4vw);
+  }
+}
+
+/* ── The horizon · the most recent photograph, large and unframed ──
+   Desktop: photograph and the wish for the year ahead side by side.
+   Phone: the photograph runs edge to edge and the wish is set over its darker lower part. */
+.horizon {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: center;
+  margin-top: calc(var(--block-gap) * 1.3);
+}
+.horizon__photo {
+  position: relative;
+  grid-column: 1 / 7;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  background: var(--sand);
+  cursor: zoom-in;
+  box-shadow: 0 30px 60px -34px rgb(73 59 80 / 0.55);
+  transition: scale var(--dur-micro-exit) var(--ease-out);
+}
+.horizon__photo:active {
+  scale: 0.985;
+}
+.horizon__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--dur-story) var(--ease-out);
+}
+.horizon__img.is-loaded {
+  opacity: 1;
+}
+.horizon__photo .ph {
+  height: 100%;
+}
+.horizon__text {
+  grid-column: 8 / 13;
+  display: grid;
+}
+.horizon__wish {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+}
+/* the words arrive a beat after the photograph */
+.horizon__text > * {
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    translate var(--dur-reveal) var(--ease-out);
+}
+.horizon__wish {
+  transition-delay: 120ms;
+}
+.js .horizon:not(.is-in) .horizon__text > * {
+  opacity: 0;
+  translate: 0 var(--shift-lg);
+}
+.horizon + .ch06__bday {
+  margin-top: calc(var(--block-gap) * 1.2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* settles from a slight zoom as it scrolls into view, like the prints */
+    .horizon__img.is-loaded {
+      animation: print-settle 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .horizon__photo {
+    grid-column: 1 / 8;
+  }
+  .horizon__text {
+    grid-column: 8 / 13;
+  }
+}
+
+@media (max-width: 760px) {
+  /* full bleed: out of the chapter's side padding, edge to edge of the screen */
+  .horizon {
+    position: relative;
+    display: block;
+    margin-inline: calc(50% - 50vw) !important;
+    max-width: none !important;
+    color: var(--paper);
+  }
+  .horizon__photo {
+    aspect-ratio: auto;
+    height: min(92svh, 185vw);
+    box-shadow: none;
+  }
+  .horizon__photo:active {
+    scale: 1;
+  }
+  /* melts into the page colour at the top edge */
+  .horizon__photo::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 4.5rem;
+    background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 0%, transparent));
+    pointer-events: none;
+  }
+  .horizon__text {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    gap: 1rem;
+    padding: 9rem max(var(--gutter), env(safe-area-inset-left)) clamp(2.25rem, 7vh, 3.25rem);
+    background: linear-gradient(rgb(36 27 40 / 0), rgb(36 27 40 / 0.55) 42%, rgb(36 27 40 / 0.82));
+    pointer-events: none;
+  }
+  .horizon__wish {
+    max-width: 19ch;
+    font-size: clamp(1.6rem, 7.4vw, 2.2rem);
+    line-height: 1.16;
+    text-shadow: 0 1px 18px rgb(36 27 40 / 0.35);
+  }
+}
+
+/* ── The letter · plum, an envelope ────────────────────────── */
+.letter {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1.75rem, 4vh, 2.5rem);
+  min-height: 100svh;
+  padding: clamp(6rem, 14vh, 10rem) var(--gutter);
+}
+@media (max-width: 760px) {
+  .letter {
+    min-height: 0;
+    padding-block: var(--section-y);
+  }
+}
+.letter__label {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.envelope-wrap {
+  display: grid;
+  justify-items: center;
+  gap: clamp(2rem, 5vh, 3rem);
+}
+.envelope {
+  position: relative;
+  width: min(34rem, 86vw);
+  aspect-ratio: 1.6;
+  perspective: 1600px;
+  /* box-shadow, not filter: drop-shadow — a filter would repaint the whole envelope on every frame of the flap */
+  box-shadow: 0 34px 44px -14px rgb(0 0 0 / 0.38);
+}
+.envelope__back {
+  position: absolute;
+  inset: 0;
+  background: #cdbba7;
+}
+.envelope__paper {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 7%;
+  height: 86%;
+  padding: 8% 7%;
+  background: var(--paper);
+  color: var(--plum);
+  z-index: 1;
+  transition: transform var(--dur-large) var(--ease-out) 380ms;
+}
+.envelope__paper-line {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 0.75rem + 0.7vw, 1.3rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.3;
+}
+.envelope__pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(to top right, transparent 49.7%, rgb(73 59 80 / 0.09) 50%, transparent 50.3%),
+    linear-gradient(to top left, transparent 49.7%, rgb(73 59 80 / 0.09) 50%, transparent 50.3%),
+    var(--sand);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+.envelope__flap {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: 57%;
+  background: #e2d5c5;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transition:
+    transform var(--dur-large) var(--ease-in-out) 100ms,
+    z-index 0s 340ms;
+}
+.envelope__seal {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: clamp(2.8rem, 6vw, 3.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--butter);
+  box-shadow:
+    inset 0 0 0 3px rgb(255 255 255 / 0.35),
+    0 4px 10px rgb(73 59 80 / 0.3);
+  translate: -50% -50%;
+  transition:
+    transform var(--dur-ui) var(--ease-in),
+    opacity var(--dur-ui-exit) var(--ease-in);
+}
+.envelope__to {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9%;
+  z-index: 4;
+  text-align: center;
+  color: var(--plum);
+  transition: opacity var(--dur-ui-exit) var(--ease-in);
+}
+.envelope__to-label {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-right: 0.3rem;
+}
+.envelope__name {
+  font-family: var(--font-hand);
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem);
+  font-weight: 500;
+}
+.letter.is-opening .envelope__seal {
+  transform: scale(0.4);
+  opacity: 0;
+}
+.letter.is-opening .envelope__flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.letter.is-opening .envelope__paper {
+  transform: translateY(-62%);
+}
+.letter.is-opening .envelope__to {
+  opacity: 0;
+}
+.letter.is-opening .envelope-wrap {
+  animation: env-away var(--dur-ui-exit) var(--ease-in) 780ms both;
+}
+@keyframes env-away {
+  to {
+    opacity: 0;
+    transform: translateY(var(--shift-md));
+  }
+}
+.letter__open {
+  padding: 0.95rem 1.7rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-ui),
+    color var(--dur-ui);
+}
+.letter__open:focus-visible {
+  background: var(--paper);
+  color: var(--plum);
+}
+@media (hover: hover) {
+  .letter__open:hover {
+    background: var(--paper);
+    color: var(--plum);
+  }
+}
+.letter__open[aria-disabled='true'] {
+  opacity: 0;
+  transition: opacity var(--dur-micro);
+}
+.letter__sheet {
+  position: relative;
+  width: min(44rem, 100%);
+  padding: clamp(2.25rem, 7vw, 5rem) clamp(1.5rem, 7vw, 5.5rem) clamp(2rem, 6vw, 4rem);
+  background: var(--paper);
+  color: var(--plum);
+  box-shadow: 0 50px 100px -50px rgb(0 0 0 / 0.65);
+  animation: sheet-in var(--dur-large) var(--ease-out) both;
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-lg)) scale(var(--scale-from));
+  }
+}
+.letter__date {
+  margin-bottom: 2rem;
+  text-align: right;
+  font-size: var(--fs-sm);
+  color: rgb(73 59 80 / 0.7);
+}
+.letter__heading {
+  margin-bottom: 2.2rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  font-variation-settings: 'SOFT' 100;
+}
+.letter__body {
+  font-family: var(--font-display);
+  font-size: clamp(1.04rem, 0.98rem + 0.3vw, 1.2rem);
+  font-weight: 370;
+  line-height: 1.72;
+}
+.letter__p + .letter__p {
+  margin-top: 1.1em;
+}
+.letter__p--first::first-letter {
+  float: left;
+  padding: 0.07em 0.09em 0 0;
+  font-size: 3.55em;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 0.82;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+}
+.letter__p--close {
+  font-style: italic;
+}
+.letter__p--close + .letter__p--close {
+  margin-top: 0.3em;
+}
+.letter__sign {
+  margin-top: 2.2rem;
+  font-family: var(--font-hand);
+  font-size: clamp(1.7rem, 1.4rem + 1vw, 2.3rem);
+  font-weight: 500;
+  text-align: right;
+}
+.letter__fold {
+  margin-top: 2.6rem;
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .letter__fold:hover {
+    opacity: 1;
+  }
+}
+
+/* ── Postscript · plum, a portrait drawn in circles ───────── */
+.portrait {
+  padding-block: clamp(5rem, 12vh, 9rem) clamp(5rem, 12vh, 8rem);
+}
+.portrait__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 6rem);
+}
+.portrait__label {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.portrait__title {
+  margin: 1.1rem 0 clamp(1.6rem, 4vh, 2.4rem);
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.portrait__title .split__row:nth-child(2) {
+  padding-left: 0.9em;
+}
+.portrait__p {
+  max-width: 33ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 330;
+  line-height: 1.6;
+}
+.portrait__p + .portrait__p {
+  margin-top: 1em;
+}
+.portrait__p:last-child {
+  font-style: italic;
+}
+.portrait__figure {
+  display: grid;
+  justify-items: center;
+  gap: 2.4rem;
+}
+.portrait__stage {
+  position: relative;
+  width: min(100%, calc(80svh * 1180 / 1400));
+  aspect-ratio: 1180 / 1400;
+  --epi-ink: var(--paper);
+  --epi-ring: rgb(185 181 216 / 0.42);
+  --epi-arm: rgb(247 241 232 / 0.5);
+  --epi-tip: var(--butter);
+  --epi-glow: rgb(232 207 140 / 0.6);
+}
+/* the drawing is cropped at the hands; let it dissolve rather than stop at an edge */
+.portrait__stage .epicycles__ink {
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+}
+.portrait__caption {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+.portrait__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.6rem;
+}
+.portrait__control {
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+@media (hover: hover) {
+  .portrait__control:hover {
+    opacity: 1;
+  }
+}
+.portrait__control:focus-visible {
+  opacity: 1;
+}
+@media (max-width: 900px) {
+  .portrait__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portrait__stage {
+    width: min(100%, calc(76svh * 1180 / 1400));
+  }
+}
+
+/* ── To be continued ───────────────────────────────────────── */
+.continued {
+  display: grid;
+  justify-items: center;
+  gap: clamp(2.5rem, 6vh, 4rem);
+  padding: clamp(7rem, 17vh, 12rem) var(--gutter) clamp(5rem, 12vh, 8rem);
+  text-align: center;
+}
+.continued__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.continued__print {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+}
+.continued__frame {
+  display: block;
+  width: min(21rem, 68vw);
+  aspect-ratio: 4 / 5.3;
+  padding: clamp(10px, 1.3vw, 15px) clamp(10px, 1.3vw, 15px) clamp(40px, 5vw, 58px);
+  background: var(--white);
+  rotate: -1.5deg;
+  box-shadow:
+    0 1px 1px rgb(73 59 80 / 0.08),
+    0 26px 44px -26px rgb(73 59 80 / 0.5);
+}
+.continued__empty {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  border: 1px dashed rgb(73 59 80 / 0.28);
+  background: var(--paper);
+}
+/* A slow band of light crosses the empty frame twice once it is in view, then rests.
+   Transform on a pseudo-element: no background-position repaint. */
+.continued__empty::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(232 207 140 / 0.32) 50%, transparent 70%);
+  transform: translateX(-110%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .continued__print[data-in] .continued__empty::after {
+    animation: shimmer 2.4s var(--ease-in-out) 0.6s 2; /* 4.8 s in total */
+  }
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(110%);
+  }
+}
+.continued__caption {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.35;
+}
+
+.colophon {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin: 0 var(--gutter);
+  padding: 3rem 0 3.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+.colophon__small {
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+/* underline drawn with text-decoration so the padding can make a full-size touch target */
+.colophon__top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.5em;
+}

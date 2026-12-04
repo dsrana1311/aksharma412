@@ -1,0 +1,958 @@
+/* ─────────────────────────────────────────────────────────────
+   Opening · Chapter 01 · Chapter 02 · the hinge
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Opening ───────────────────────────────────────────────── */
+/* Rows: [space] title · rule [space] meta. The flexible rows above and below the
+   title centre it against the photograph; the meta line sits on the bottom edge. */
+.opening {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto auto 1fr auto;
+  column-gap: var(--col-gap);
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + clamp(1.5rem, 5vh, 4rem)) var(--gutter) clamp(1.75rem, 4.5vh, 3rem);
+}
+.opening__title {
+  grid-column: 1 / 9;
+  grid-row: 2;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 0.9rem + 7.1vw, 9.2rem);
+  font-weight: 290;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variation-settings: 'SOFT' 30;
+  position: relative;
+  z-index: 1;
+}
+.opening__line {
+  display: block;
+  overflow: clip;
+  padding: 0.02em 0.12em 0.1em 0;
+  margin: -0.02em -0.12em -0.1em 0;
+}
+.opening__line > span {
+  display: inline-block;
+}
+.opening__line--two {
+  padding-left: clamp(1.4rem, 7vw, 8.5rem);
+}
+.opening__title em {
+  font-weight: 280;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+}
+.opening__rule {
+  grid-column: 1 / 8;
+  grid-row: 3;
+  height: 1px;
+  margin-top: clamp(2rem, 5vh, 3.25rem);
+  background: currentColor;
+  opacity: 0.28;
+  transform-origin: 0 50%;
+}
+.opening__meta {
+  grid-column: 1 / 7;
+  grid-row: 5;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  line-height: 1;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.opening__dot {
+  margin: 0 0.55em;
+}
+/* Unframed and tall, in a little warm afternoon light (the soft glow behind it). */
+.opening__photo {
+  position: relative;
+  grid-column: 9 / 13;
+  grid-row: 1 / 5;
+  align-self: center;
+  justify-self: end;
+  width: min(100%, calc((100svh - var(--header-h) - 9rem) * 0.8));
+  aspect-ratio: 4 / 5;
+}
+.opening__photo::before {
+  content: '';
+  position: absolute;
+  inset: -14% -18% -12% -16%;
+  z-index: -1;
+  background:
+    radial-gradient(50% 45% at 72% 26%, rgb(232 207 140 / 0.55), transparent 72%),
+    radial-gradient(48% 42% at 26% 78%, rgb(232 183 165 / 0.5), transparent 72%);
+  pointer-events: none;
+}
+.opening__pic {
+  border-radius: 2px;
+  box-shadow: 0 44px 70px -42px rgb(73 59 80 / 0.65);
+}
+/* "Begin" mirrors the date line: same row, same centre line, flush with the right edge. */
+.opening__cue {
+  grid-column: 9 / 13;
+  grid-row: 5;
+  justify-self: end;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity var(--dur-ui);
+}
+/* A short horizontal line after the word, with a dot that travels along it twice. */
+.opening__cue-line {
+  position: relative;
+  width: 2.75rem;
+  height: 1px;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+.opening__cue-line::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: cue 2.4s var(--ease-in-out) 2;
+}
+@keyframes cue {
+  0% {
+    transform: translateX(-6px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(2.75rem);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening__cue-line::after {
+    display: none;
+  }
+}
+.is-scrolled .opening__cue {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Load choreography: waits for fonts (html.is-ready), never blocks input */
+/* Hidden start only when the intro will actually play (motion allowed) */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.is-ready) .opening [data-intro] {
+    opacity: 0;
+  }
+}
+.js.is-ready .opening [data-intro] {
+  animation: intro-rise var(--dur-reveal) var(--ease-out) backwards;
+  /* whole opening sequence lands within ~0.8 s */
+  animation-delay: calc(var(--n, 0) * 70ms + 80ms);
+}
+.opening [data-intro='0'] {
+  --n: 0;
+}
+.opening [data-intro='1'] {
+  --n: 1;
+}
+.opening [data-intro='2'] {
+  --n: 1.6;
+}
+.opening [data-intro='3'] {
+  --n: 2.4;
+}
+.opening [data-intro='4'] {
+  --n: 3;
+}
+.opening [data-intro='5'] {
+  --n: 5.5;
+}
+.opening [data-intro='6'] {
+  --n: 7;
+}
+.opening [data-intro='7'] {
+  --n: 7.5;
+}
+.opening [data-intro='8'] {
+  --n: 10;
+}
+.js.is-ready .opening .opening__line > [data-intro] {
+  animation-name: intro-line;
+  animation-duration: var(--dur-reveal);
+}
+.js.is-ready .opening .opening__rule[data-intro] {
+  animation-name: intro-rule;
+  animation-duration: var(--dur-story);
+}
+.js.is-ready .opening .opening__photo[data-intro] {
+  animation-name: intro-develop;
+  animation-duration: var(--dur-story);
+}
+.js.is-ready .opening .opening__cue[data-intro] {
+  animation-name: intro-fade;
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-md));
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-line {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes intro-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* The first print arrives like a photo laid on the table: fade, small lift, settle. No filter/blur. */
+@keyframes intro-develop {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-lg)) scale(var(--scale-from));
+  }
+}
+
+/* Tablets keep the desktop composition (text left, photograph right, both centred);
+   the title only steps down a size so it clears the photograph. */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .opening__title {
+    font-size: clamp(2.9rem, 7vw, 6.5rem);
+  }
+}
+
+/* Phone: a cover. The photograph fills the first screen edge to edge (it starts under the
+   header, melting into the page colour at the top) and the title sits on its darker lower half. */
+@media (max-width: 760px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    min-height: auto;
+    padding-top: 0;
+    padding-bottom: clamp(3.5rem, 9vh, 5rem);
+  }
+  .opening > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  .opening > .opening__photo,
+  .opening > .opening__title {
+    grid-row: 1 !important;
+  }
+  .opening__photo {
+    width: auto;
+    height: min(90svh, 172vw);
+    aspect-ratio: auto;
+    margin-inline: calc(50% - 50vw);
+    justify-self: stretch;
+  }
+  .opening__photo::before {
+    display: none;
+  }
+  .opening__pic {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* top: melts into the page under the header · bottom: deepens for the title */
+  .opening__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 0%, transparent) 7rem),
+      linear-gradient(transparent 46%, rgb(36 27 40 / 0.32) 66%, rgb(36 27 40 / 0.8));
+    pointer-events: none;
+  }
+  .opening__title {
+    z-index: 2;
+    align-self: end;
+    padding-bottom: clamp(2rem, 6svh, 3rem);
+    font-size: clamp(2.6rem, 12.4vw, 4.6rem);
+    color: var(--paper);
+    text-shadow: 0 2px 28px rgb(36 27 40 / 0.4);
+    pointer-events: none;
+  }
+  .opening__line--two {
+    padding-left: 0.6em;
+  }
+  .opening__rule {
+    order: 3;
+    margin-top: clamp(2rem, 5vh, 2.75rem);
+  }
+  .opening__meta {
+    order: 5;
+    margin-top: 1.5rem;
+  }
+  /* On a phone the page is obviously scrollable; the cue would only crowd the date line. */
+  .opening__cue {
+    display: none;
+  }
+}
+
+/* ── Chapter 01 · terracotta, film ─────────────────────────── */
+.ch01 {
+  padding-block: var(--section-y);
+}
+.ch01__head {
+  margin-bottom: var(--head-gap);
+}
+.ch01__num {
+  color: var(--terracotta-deep);
+}
+.ch01__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.ch01__title .split__row:last-child {
+  margin-top: 0.05em;
+  font-size: 1.75em;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+.ch01__body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: start;
+}
+/* Stays beside the prints while they scroll past, so the left half never sits empty. */
+.ch01__text {
+  grid-column: 1 / 6;
+  position: sticky;
+  top: calc(var(--header-h) + clamp(2rem, 8vh, 5rem));
+  display: grid;
+  gap: 1.35rem;
+  max-width: 30rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: 1.55;
+}
+.ch01__first {
+  font-size: var(--fs-xl);
+  font-weight: 330;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.4rem;
+}
+.ch01__p--turn {
+  font-style: italic;
+}
+/* The wide photograph: unframed, drifting a little slower than the page (--sp is its
+   progress through the screen, written by useScrollProgress). */
+.ch01__photos {
+  grid-column: 6 / 13;
+  position: relative;
+}
+.ch01__wide {
+  aspect-ratio: 4 / 3;
+}
+.ch01__wide-inner {
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  border-radius: 2px;
+  box-shadow: 0 44px 70px -46px rgb(73 59 80 / 0.7);
+}
+.ch01__wide-pic {
+  position: absolute;
+  inset: -9% 0 auto;
+  height: 118%;
+  translate: 0 calc((var(--sp, 0.5) - 0.5) * 14%);
+}
+/* The café photograph: a real print, taped down over the corner of the wide one. */
+.ch01__tucked {
+  position: relative;
+  z-index: 2;
+  width: 40%;
+  margin: -24% 0 0 -5%;
+  rotate: -3deg;
+}
+.ch01__tucked--1 {
+  margin: -12% -2% 0 auto;
+  rotate: 2.5deg;
+}
+.ch01__tucked .print__frame {
+  box-shadow:
+    0 1px 1px rgb(73 59 80 / 0.1),
+    0 26px 40px -22px rgb(73 59 80 / 0.55);
+}
+.ch01__coda {
+  max-width: 17ch !important;
+  margin: var(--block-gap) 0 0 auto !important;
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-align: right;
+}
+.ch01__coda em {
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+}
+
+/* The film strip timeline */
+.film {
+  --sprocket-gap: 0.6rem;
+  position: relative;
+  margin-top: clamp(4.5rem, 11vh, 7.5rem) !important;
+  padding: 2.1rem 0 2.2rem;
+  background: var(--plum);
+  color: var(--paper);
+  rotate: -0.6deg;
+  box-shadow: 0 30px 50px -36px rgb(73 59 80 / 0.7);
+}
+.film::before,
+.film::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.55rem;
+  background: repeating-linear-gradient(90deg, transparent 0 0.55rem, var(--bg) 0.55rem 1.3rem);
+  opacity: 0.95;
+}
+.film::before {
+  top: 0.5rem;
+}
+.film::after {
+  bottom: 0.5rem;
+}
+.film__edge {
+  position: absolute;
+  inset: 1.15rem 1rem auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: var(--stamp);
+  opacity: 0.85;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.film__frames {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  list-style: none;
+}
+.film__frame {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 0.9rem;
+  min-height: 9.5rem;
+  padding: 1rem 1rem 1.1rem;
+  border: 1px solid rgb(247 241 232 / 0.22);
+  background: rgb(247 241 232 / 0.035);
+}
+.film__frame.is-marked {
+  border-color: var(--butter);
+  background: rgb(232 207 140 / 0.12);
+}
+.film__frame.is-open {
+  border-style: dashed;
+}
+.film__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--butter);
+}
+.film__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--butter);
+  box-shadow: 0 0 0 4px rgb(232 207 140 / 0.25);
+}
+.film__note {
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.35;
+}
+.film__no {
+  position: absolute;
+  left: 0.3rem;
+  bottom: -1.45rem;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--stamp);
+}
+
+@media (max-width: 900px) {
+  .ch01__head,
+  .ch01__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ch01__num,
+  .ch01__title,
+  .ch01__text,
+  .ch01__photos {
+    grid-column: 1 / -1;
+  }
+  .ch01__text {
+    position: static;
+  }
+  .ch01__photos {
+    margin-top: clamp(2.75rem, 7vh, 3.5rem);
+  }
+  .ch01__coda {
+    text-align: left;
+    margin-left: 0 !important;
+  }
+}
+/* Phone: the wide photograph runs edge to edge; the print is taped over its lower right. */
+@media (max-width: 760px) {
+  .ch01__wide {
+    aspect-ratio: 5 / 4;
+    margin-inline: calc(50% - 50vw);
+  }
+  .ch01__wide-inner {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .ch01__tucked {
+    width: 56%;
+    margin: -20% 5% 0 auto;
+    rotate: 3deg;
+  }
+}
+@media (max-width: 700px) {
+  .film {
+    rotate: 0deg;
+    padding: 0 2.2rem;
+  }
+  .film::before,
+  .film::after {
+    top: 0;
+    bottom: 0;
+    width: 0.55rem;
+    height: auto;
+    background: repeating-linear-gradient(180deg, transparent 0 0.55rem, var(--bg) 0.55rem 1.3rem);
+  }
+  .film::before {
+    left: 0.55rem;
+    right: auto;
+  }
+  .film::after {
+    right: 0.55rem;
+    left: auto;
+  }
+  .film__edge {
+    display: none;
+  }
+  .film__frames {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem 0;
+  }
+  .film__frame {
+    min-height: 0;
+  }
+  .film__no {
+    left: auto;
+    right: -1.85rem;
+    bottom: 0.4rem;
+    writing-mode: vertical-rl;
+  }
+}
+
+/* ── Chapter 02 · sage, a pile of prints passed across the table ── */
+/* A right-hand chapter: heading and gallery share the right edge of the grid. */
+.ch02 {
+  padding-block: var(--section-y);
+}
+.ch02__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: var(--head-gap);
+  text-align: right;
+}
+/* number on the right, hairline leading into it from the left */
+.ch02__num {
+  flex-direction: row-reverse;
+  color: var(--sage-deep);
+}
+.ch02__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.028em;
+}
+.ch02__lead {
+  max-width: 17ch !important;
+  margin-left: 0 !important;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+/* hangs from the same right edge as the heading above it */
+.ch02__gallery {
+  max-width: 36rem !important;
+  margin-right: max(0px, (100% - var(--max)) / 2) !important;
+  margin-left: auto !important;
+}
+.ch02__lead + .ch02__gallery {
+  margin-top: var(--head-gap);
+}
+
+/* Without a title the chapter is just its number and the pile: both sit on the centre line. */
+.ch02--untitled .ch02__head {
+  align-items: center;
+  text-align: center;
+}
+.ch02--untitled .ch02__num {
+  flex-direction: row;
+}
+.ch02--untitled .ch02__num::before {
+  content: '';
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.ch02--untitled .ch02__gallery {
+  margin-inline: auto !important;
+}
+
+/* ── The pile (PhotoStack) ──
+   --depth: 0 on top. Each print keeps its own --tilt; the top one straightens a little.
+   --dx/--drot follow the finger while dragging; .is-thrown sends it off to the side. */
+.stack {
+  position: relative;
+  isolation: isolate;
+}
+/* golden-hour light behind the prints */
+.stack::before {
+  content: '';
+  position: absolute;
+  inset: -22% -26% -14%;
+  z-index: -1;
+  background:
+    radial-gradient(44% 48% at 58% 40%, rgb(244 196 112 / 0.62), transparent 76%),
+    radial-gradient(42% 42% at 34% 68%, rgb(232 150 120 / 0.42), transparent 76%);
+  opacity: 0;
+  scale: 0.85;
+  transition:
+    opacity 1.6s var(--ease-out),
+    scale 1.6s var(--ease-out);
+  pointer-events: none;
+}
+.stack.is-in::before {
+  opacity: 1;
+  scale: 1;
+}
+.stack__pile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  /* only three prints ever show, so the pile's depth stops growing after three */
+  margin-bottom: calc((min(var(--n), 3) - 1) * 12px);
+  touch-action: pan-y;
+}
+.stack__card {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  opacity: clamp(0, calc(3 - var(--depth)), 1);
+  transform: translate3d(var(--dx, 0px), calc(var(--depth) * 12px), 0)
+    rotate(calc(var(--tilt) * (0.3 + min(var(--depth), 1) * 0.7) + var(--drot, 0deg)))
+    scale(calc(1 - var(--depth) * 0.05));
+  transition:
+    transform 560ms var(--ease-out),
+    opacity var(--dur-ui) var(--ease-out);
+}
+.stack__card.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+.stack__card.is-thrown {
+  transform: translate3d(calc(var(--dir) * 115vw), -6%, 0) rotate(calc(var(--dir) * 24deg));
+  transition: transform 380ms cubic-bezier(0.5, 0, 0.75, 0.3);
+}
+.stack__card.is-hinting {
+  animation: stack-nudge 1.4s var(--ease-in-out) both;
+}
+@keyframes stack-nudge {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  35% {
+    translate: -2.25rem 0;
+    rotate: -3.5deg;
+  }
+  68% {
+    translate: 0.5rem 0;
+    rotate: 0.8deg;
+  }
+}
+.stack__frame {
+  display: block;
+  height: 100%;
+  padding: clamp(7px, 1.8vw, 11px);
+  background: var(--white);
+  box-shadow:
+    0 1px 1px rgb(73 59 80 / 0.1),
+    0 10px 22px -16px rgb(73 59 80 / 0.5);
+  transition: box-shadow var(--dur-ui) var(--ease-out);
+}
+.stack__card.is-top .stack__frame {
+  box-shadow:
+    0 1px 1px rgb(73 59 80 / 0.1),
+    0 30px 46px -26px rgb(73 59 80 / 0.6);
+}
+.stack__card.is-dragging .stack__frame {
+  box-shadow:
+    0 1px 1px rgb(73 59 80 / 0.1),
+    0 44px 60px -30px rgb(73 59 80 / 0.6);
+}
+.stack__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.stack__card .ph {
+  height: 100%;
+}
+.stack__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: clamp(1.75rem, 4vh, 2.5rem);
+}
+.stack__hint {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .stack__hint {
+    display: none;
+  }
+}
+.stack__dots {
+  display: flex;
+  gap: 0.5rem;
+}
+.stack__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  transition:
+    opacity var(--dur-ui) var(--ease-out),
+    scale var(--dur-ui) var(--ease-out);
+}
+.stack__dots i.is-on {
+  opacity: 0.85;
+  scale: 1.3;
+}
+.stack__next {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: border-color var(--dur-ui) var(--ease-out);
+}
+.stack__next svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stack__next:active {
+  scale: 0.94;
+}
+@media (hover: hover) {
+  .stack__next:hover {
+    border-color: currentColor;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack__card,
+  .stack__card.is-thrown {
+    transition: opacity var(--dur-ui) var(--ease-out);
+  }
+}
+.ch02__after {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  margin-top: clamp(4rem, 11vh, 7rem);
+}
+.ch02__p {
+  grid-column: 2 / 7;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: 1.55;
+}
+.ch02__pull {
+  position: relative;
+  grid-column: 4 / 13;
+  margin-top: clamp(3rem, 8vh, 5.5rem);
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+.ch02__pull::before {
+  content: '“';
+  position: absolute;
+  left: -0.12em;
+  top: -0.42em;
+  font-size: 3.2em;
+  line-height: 1;
+  color: var(--sage);
+  z-index: -1;
+}
+.ch02__pull em {
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+}
+@media (max-width: 760px) {
+  .ch02__head {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .ch02__num {
+    flex-direction: row;
+  }
+  .ch02__gallery {
+    max-width: none !important;
+    margin-inline: 0.5rem !important;
+  }
+  .ch02__after {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ch02__p,
+  .ch02__pull {
+    grid-column: 1 / -1;
+  }
+  .ch02__pull::before {
+    left: -0.05em;
+  }
+}
+
+/* ── The hinge ─────────────────────────────────────────────── */
+.exchange {
+  display: grid;
+  place-items: center;
+  min-height: 72svh;
+  padding: var(--section-y) var(--gutter);
+}
+@media (max-width: 760px) {
+  .exchange {
+    min-height: 0;
+  }
+}
+.exchange__inner {
+  max-width: 64rem;
+}
+.exchange__mark {
+  margin-bottom: clamp(2rem, 5vh, 3rem);
+}
+.exchange__inner:not(.is-in) .mark__a {
+  transform: translateX(-9px);
+}
+.exchange__inner:not(.is-in) .mark__b {
+  transform: translateX(9px);
+}
+.exchange__one,
+.exchange__two {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
+}
+.exchange__two {
+  margin-top: 0.55em;
+  padding-left: clamp(1.5rem, 9vw, 9rem);
+  font-style: italic;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+}
+.exchange mark {
+  padding: 0 0.04em;
+  background: linear-gradient(transparent 60%, var(--butter) 60%, var(--butter) 92%, transparent 92%) no-repeat 0 0 / 0% 100%;
+  transition: background-size var(--dur-reveal) var(--ease-out);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.exchange__inner.is-lit mark {
+  background-size: 100% 100%;
+}
+/* Once the last word is lit, the highlights sweep in one after another. */
+.exchange__one mark:nth-of-type(2) {
+  transition-delay: 0.15s;
+}
+.exchange__two mark {
+  transition-delay: 0.3s;
+}
