@@ -35,6 +35,6 @@ export const site = {
    * and the conversations (03). ==word== is highlighted.
    */
   takeaway: [
-    "I'm glad that led to all the conversations that followed.",
+    "I'm glad that led to so many interesting conversations.",
   ],
 };
