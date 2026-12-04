@@ -509,48 +509,46 @@ button.pic {
   padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
   pointer-events: none;
 }
-.chrome::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 -1.6rem;
-  z-index: -1;
-  background: linear-gradient(var(--bg) 45%, color-mix(in srgb, var(--bg) 0%, transparent));
-  opacity: 0;
-  transition: opacity var(--dur-ui);
-  pointer-events: none;
-}
-.is-scrolled .chrome::before {
-  opacity: 0.97;
-}
 .chrome > * {
   pointer-events: auto;
 }
-.chrome__progress {
+/* No bar: just the mark and the music button. Once the page scrolls under them,
+   each gets its own small frosted backing so it stays legible over photos and text. */
+.chrome__home,
+.chrome__sound {
+  isolation: isolate;
+}
+.chrome__home::after,
+.chrome__sound::after {
+  content: '';
   position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
+  z-index: -2;
+  background: color-mix(in srgb, var(--bg) 74%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px -10px rgb(36 27 40 / 0.35);
+  opacity: 0;
+  transition: opacity var(--dur-large) var(--ease-out);
   pointer-events: none;
 }
-.chrome__bar {
-  height: 100%;
-  background: currentColor;
-  opacity: 0.55;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
+.chrome__home::after {
+  left: -0.6rem;
+  top: 50%;
+  width: calc(18px + 1.2rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: 0 -50%;
 }
-/* Mirrors the reader's own scrolling 1:1, so it stays under reduced motion too. */
-@supports (animation-timeline: scroll()) {
-  .chrome__bar {
-    animation: grow-x 1ms linear both;
-    animation-timeline: scroll(root block);
-  }
+.chrome__sound::after {
+  inset: 0.2rem -0.85rem;
+  border-radius: 999px;
 }
-@keyframes grow-x {
-  to {
-    transform: scaleX(1);
-  }
+.is-scrolled .chrome__home::after,
+.is-scrolled .chrome__sound::after {
+  opacity: 1;
 }
 .chrome__home {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -563,45 +561,6 @@ button.pic {
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-}
-/* Centred on the page itself, not in the space left between the logo and the buttons. */
-.chrome__now {
-  position: absolute;
-  left: 50%;
-  top: calc(env(safe-area-inset-top) + var(--header-h) / 2);
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0.75rem;
-  max-width: 34vw;
-  min-width: 0;
-  transform: translate(-50%, -50%);
-  font-size: var(--fs-xs);
-  opacity: 0;
-  transition: opacity var(--dur-ui);
-  white-space: nowrap;
-}
-.is-scrolled .chrome__now {
-  opacity: 1;
-}
-.chrome__now-label {
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.chrome__now-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--fs-sm);
-  animation: now-in var(--dur-ui) var(--ease-out);
-}
-@keyframes now-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--shift-sm));
-  }
 }
 .chrome__sound {
   position: relative;
@@ -671,6 +630,7 @@ button.pic {
   pointer-events: none;
 }
 .chrome__sound::before {
+  z-index: -1;
   background: color-mix(in srgb, var(--terracotta) 42%, transparent);
   opacity: 0;
   scale: 0.9;
@@ -858,13 +818,6 @@ button.pic {
     scale: 1 0.75;
   }
 }
-@media (max-width: 860px) {
-  .chrome__now,
-  .chrome__title {
-    display: none;
-  }
-}
-
 .rail {
   position: fixed;
   right: clamp(0.6rem, 1.2vw, 1.4rem);

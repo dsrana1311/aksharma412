@@ -282,7 +282,7 @@ h2 em {
   }
   /* Keyframes off everywhere except the token-based fades of dialogs, menus and the letter
      (their shift/scale tokens are 0 here, so they only fade). The progress bar mirrors scrolling 1:1, so it stays. */
-  *:not(:is(.modal, .lightbox__layout, .lightbox__photo, .chrome__now-title, .chrome__bar, .qroom__inner, .item-card, .bookstage__card, .letter__sheet)),
+  *:not(:is(.modal, .lightbox__layout, .lightbox__photo, .qroom__inner, .item-card, .bookstage__card, .letter__sheet)),
   *::before,
   *::after {
     animation: none !important;

@@ -1,6 +1,4 @@
-import { useRef } from 'react';
 import { sections } from '../content/story';
-import { site } from '../content/site';
 import { prefersReducedMotion, useScrollFrame } from '../lib/hooks';
 import { startMusic, toggleMusic, useMusic } from '../lib/music';
 import { cx } from '../lib/rich';
@@ -18,30 +16,19 @@ export function goTo(id: string) {
   history.replaceState(null, '', `#${id}`);
 }
 
-const SCROLL_TIMELINE = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()');
-
 export function SiteChrome({ active }: { active: string }) {
-  const barRef = useRef<HTMLDivElement>(null);
   const music = useMusic();
   const current = sections.find((s) => s.id === active) ?? sections[0];
   const railActive = current.nav ? current.id : 'chapter-02';
 
   useScrollFrame(() => {
     const y = scrollY;
-    // CSS scroll() timeline drives the bar where supported (compositor, no JS per frame).
-    const max = SCROLL_TIMELINE ? 0 : document.documentElement.scrollHeight - innerHeight;
-    return () => {
-      if (!SCROLL_TIMELINE && barRef.current) barRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-      document.documentElement.classList.toggle('is-scrolled', y > 48);
-    };
+    return () => document.documentElement.classList.toggle('is-scrolled', y > 48);
   });
 
   return (
     <>
       <header className="chrome">
-        <div className="chrome__progress" aria-hidden="true">
-          <div ref={barRef} className="chrome__bar" />
-        </div>
         <a
           href="#opening"
           className="chrome__home"
@@ -51,15 +38,8 @@ export function SiteChrome({ active }: { active: string }) {
           }}
         >
           <Mark size={18} />
-          <span className="chrome__title">{site.title}</span>
-          <span className="sr-only"> — back to the beginning</span>
+          <span className="sr-only">Back to the beginning</span>
         </a>
-        <p className="chrome__now" aria-hidden="true">
-          {current.label !== '·' && <span className="chrome__now-label">{current.label}</span>}
-          <span className="chrome__now-title" key={current.id}>
-            {current.title}
-          </span>
-        </p>
         <div className={cx('chrome__sound-wrap', music.needsTap && !music.playing && 'is-calling')}>
           <button
             type="button"
